@@ -3,8 +3,7 @@
 use super::{Phase, Runtime, VERSION};
 use crate::APP_NAME;
 use crate::i18n::{fmt, t};
-use crate::icons::{self, Icon};
-use crate::theme::{self, Tokens};
+use crate::theme::Tokens;
 use egui::{Align, Align2, RichText, Sense, Stroke, vec2};
 
 #[derive(Default)]
@@ -23,7 +22,9 @@ fn badge(ui: &mut egui::Ui, size: f32) {
     let t = Tokens::get(ui.ctx());
     let (rect, _) = ui.allocate_exact_size(vec2(size, size), Sense::hover());
     ui.painter().rect_filled(rect, 10.0, t.selected);
-    icons::paint(ui.painter(), rect.shrink(size * 0.2), Icon::Check, t.accent, false);
+    let r = rect.shrink(size * 0.25);
+    let tick = [egui::pos2(r.left(), r.center().y), egui::pos2(r.left() + r.width() * 0.4, r.bottom()), egui::pos2(r.right(), r.top())];
+    ui.painter().add(egui::Shape::line(tick.to_vec(), Stroke::new(size * 0.09, t.accent)));
 }
 
 fn progress(ui: &mut egui::Ui, phase: &Phase) {
@@ -101,7 +102,11 @@ fn restart_prompt(rt: &mut Runtime, ctx: &egui::Context, version: &str, response
             badge(ui, 48.0);
             ui.add_space(6.0);
             ui.vertical(|ui| {
-                ui.label(RichText::new(crate::i18n::t("Update ready to install")).font(theme::bold(20.0)).color(t.text));
+                ui.label(
+                    RichText::new(crate::i18n::t("Update ready to install"))
+                        .font(egui::FontId::new(20.0, egui::FontFamily::Name("semibold".into())))
+                        .color(t.text),
+                );
                 ui.label(RichText::new(format!("{APP_NAME} {VERSION}  →  {version}")).color(t.text_dim));
             });
         });

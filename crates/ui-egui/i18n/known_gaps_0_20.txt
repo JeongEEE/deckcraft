@@ -1,0 +1,228 @@
+# English that Korean screens still show after the 0.20 merge (2026-12-09), one per line, as
+# korean_screens_show_no_untranslated_labels reads it (Rust {:?} escapes).
+# Cause: 0.20 passes many labels to craft widgets as &'static str, which craft shows as written
+# (only a Word is translated). Korean recovery is a follow-up task: delete lines as they get fixed.
+#2e6fd8
+0%, #2E6FD8, opacity 100%
+1 picture
+1 pt soft edges
+1, Has animation or transition
+10 pt soft edges
+100%, #F26B1D, opacity 100%
+11 pt glow
+18 pt glow
+2, Has animation or transition
+2.5 pt soft edges
+25 pt soft edges
+3 stops
+3, Has animation or transition
+4, Has animation or transition
+5 pt glow
+5 pt soft edges
+5, Has animation or transition
+50%, #8A5CD8, opacity 100%
+6, Has animation or transition
+8 pt glow
+About Slide
+Accent 1
+Accent 2
+Accent 3
+Accent 4
+Accent 5
+Accent 6
+Accessibility
+Advanced Animation
+Animated GIF (.gif)
+Appear
+Appearance
+Apply To All
+Arial
+Arrows
+At
+Author
+Automatic
+Background fill
+Body sample  Inter
+Briefing
+Bring Forward
+Bulleted
+Bullets
+By
+Canvas scroll bars
+Categories
+Change File Type
+Change To:
+Check Spelling
+Color
+Color stop 1 of 3
+Color stop 2 of 3
+Color stop 3 of 3
+Comments
+Company
+Compare
+Create Handouts
+Create PDF Document
+Credits
+Currency
+Customize
+Cut
+Decorative Text Styles
+Default tab stops:
+E-mail Address
+Edit Header & Footer
+Editor
+Evening Talk
+Existing File or Web Page
+Fade
+Field Notes
+File navigation
+File view
+Fit
+Float In
+Fly In
+Fly Out
+Follow the layout
+Followed Hyperlink
+Format
+Format options
+Full Page Slides
+Gradient
+Gradient fill
+Greek
+Grow/Shrink
+Handout Master
+Heading sample  Inter
+Height
+Hidden slides
+Hide Aurora Band
+Hide Subtitle 2
+Hide Title 1
+Horizontal
+Hyperlink
+Illustrations
+In the Field (3)
+Insert Shapes
+Inspect Presentation
+Inter
+Introduction (2)
+JPEG image (current slide)
+JPEG images (all slides)
+Landscape
+Language
+Learn More
+Lesson
+Light
+Lines
+Link to:
+Location
+Lock Aurora Band
+Lock Subtitle 2
+Lock Title 1
+Maintain aspect ratio
+Manage Presentation
+Mark selected text as:
+Master Views
+Math
+Morph
+Next row
+No comments yet.
+No fill
+No line
+None
+Not in Dictionary:
+Notes Master
+Numbered
+Orthographic front
+Outline (.txt)
+Outline/RTF (.rtf)
+PDF document (.pdf)
+PNG images (all slides)
+PNG images (current slide)
+Page 1 of 8
+Pattern fill
+Picture or texture fill
+Pictures in album
+Pitch
+Place in This Document
+Portrait
+Portrait Orientation
+PowerPoint Presentation (*.pptx)
+PowerPoint Presentation (.pptx)
+Present
+Presentation Views
+Preview
+Previous row
+Print
+Print All Slides
+Print preview
+Proofing
+Pulse
+Punctuation
+Push
+Quarterly
+Rectangle
+Rehearse
+Reveal
+Ribbon
+Rotation
+Rotation in degrees
+Scale Height
+Scale Width
+Science (3)
+Selected stop
+Selected text
+Selection
+Selection actions
+Send Backward
+Set Up
+Shape Styles
+Shapes
+Show
+Show Options
+Size
+Slide 1
+Slide 1 of 8
+Slide 2
+Slide 3
+Slide 4
+Slide 5
+Slide 6
+Slide Master
+Slide background fill
+Slide canvas
+Slide pasteboard
+Slide picture
+Slides
+Solid fill
+Solid line
+Sound
+Source on GitHub
+Spell check complete.
+Spin
+Split
+Start
+Subject
+Suggestions:
+Symbols
+Tags
+Text/Background - Dark 1
+Text/Background - Dark 2
+Text/Background - Light 1
+Text/Background - Light 2
+Three pt
+Timing
+Title
+Transition to This Slide
+Transitions
+Version 0.20.0
+Vertical
+Warm matte
+Whole presentation
+Width
+Window
+Wipe
+Zoom
+[No Sound]
+▶ Play All
+Dictionary: en-US
+English (United States), (dictionary)

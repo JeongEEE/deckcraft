@@ -71,6 +71,10 @@ pub(crate) struct Runtime {
     /// The presentation shown when Restart to Update was chosen: it opens last, so it is shown
     /// again (saving in the quit prompt makes each unsaved one active in turn).
     restart_active: Option<u64>,
+    /// Restart to Update asked the window to close and the quit prompt isn't up yet.
+    closing_now: bool,
+    /// A dialog was open at the last dialog pass ([`run`]).
+    dialogs_open: bool,
 }
 
 impl Drop for Runtime {
@@ -88,7 +92,7 @@ pub(crate) fn enable(app: &mut SlideApp) {
 /// quit prompt answered, so that it installs once the process has ended. A normal quit installs
 /// nothing, and later calls do nothing.
 pub(crate) fn start_pending_update(app: &mut SlideApp) {
-    let asking = app.dialog.as_ref().is_some_and(|d| d.id == "quit");
+    let asking = quit_prompt_open(app);
     if !std::mem::take(&mut app.updates_rt.restart_requested) || asking {
         return;
     }
@@ -102,7 +106,7 @@ pub(crate) fn start_pending_update(app: &mut SlideApp) {
 
 fn check_and_download(stop: &Stop, send: &dyn Fn(Message)) -> Result<Option<Prepared>, String> {
     let http = craft_update::Http::new("Slide/Update")?;
-    let Some(release) = craft_update::check_for_update(&crate::UPDATE_APP, &http, VERSION)? else { return Ok(None) };
+    let Some(release) = craft_update::check_for_update(&crate::UPDATE_APP, &http, VERSION).map_err(|e| e.to_string())? else { return Ok(None) };
     let target = match Target::current() {
         Ok(target) => target,
         Err(reason) => {
@@ -202,7 +206,12 @@ fn receive(rt: &mut Runtime, message: Message) {
 /// A quit is under way: confirmed (the window is closing), or its prompt about unsaved
 /// presentations still waiting for an answer.
 fn quit_is_pending(app: &SlideApp) -> bool {
-    app.quit_confirmed || app.dialog.as_ref().is_some_and(|d| d.id == "quit")
+    app.updates_rt.closing_now || app.quitting().is_some()
+}
+
+/// The quit prompt about unsaved presentations is still waiting for an answer.
+fn quit_prompt_open(app: &SlideApp) -> bool {
+    app.quitting() == Some(true)
 }
 
 /// What the last update came to, read once at the first check: a success shows a toast, a
@@ -216,11 +225,26 @@ fn outcome_notice(app: &mut SlideApp, outcome: deckcraft_update::helper::Outcome
 }
 
 /// Help ▸ Check for Updates: runs a check and reports the outcome either way.
-pub(crate) fn request_check(app: &mut SlideApp) {
+pub(crate) fn request_check(app: &mut SlideApp) -> Result<(), String> {
     app.updates_rt.manual = true;
+    Ok(())
+}
+
+/// The dialog pump's pass: whether a dialog is open, so the restart prompt waits for it.
+pub(crate) fn run(app: &mut SlideApp, _ctx: &egui::Context, host: &mut craft::ui::dialog::DialogHost) {
+    app.updates_rt.dialogs_open = !host.is_empty();
+}
+
+/// `ui.update.offer`: Slide offers only what its own signed release check found.
+pub(crate) fn offer(_app: &mut SlideApp, _tag: &str) -> Result<(), String> {
+    Err(format!("{} offers updates only from its own release check (Help › Check for Updates…)", crate::APP_NAME))
 }
 
 pub(crate) fn tick(app: &mut SlideApp, ctx: &egui::Context) {
+    // The quit prompt took over from the close request.
+    if app.quitting().is_some() {
+        app.updates_rt.closing_now = false;
+    }
     // Cancel (or Esc, or a Save that didn't save) in the quit prompt ends the quit: the update
     // waits again.
     if app.updates_rt.restart_requested && !quit_is_pending(app) {
@@ -292,23 +316,47 @@ fn begin_restart(app: &mut SlideApp, ctx: &egui::Context) {
     app.updates_rt.visible = false;
     app.updates_rt.restart_requested = true;
     app.updates_rt.restart_active = app.session.active().map(|d| d.uid);
-    if app.session.documents().iter().any(|d| d.is_dirty()) {
-        app.show = None;
-        app.dialog = Some(crate::dialogs::Dialog::new("quit"));
-    } else {
-        app.quit_confirmed = true;
-        ctx.send_viewport_cmd(egui::ViewportCommand::Close);
-    }
+    // The close path asks about unsaved presentations first (`SlideApp::close_decision`); its
+    // Cancel ends the restart. Until that prompt is up, the close is under way.
+    app.updates_rt.closing_now = true;
+    craft::ui::runtime::windows::WindowHost::of(ctx).act(egui::ViewportId::ROOT, craft::ui::runtime::windows::WindowAction::Close);
 }
 
 /// The restart prompt waits while something in progress would sit under it: a dialog, the
 /// command palette, a slide show, an input method's composition, or a quit.
 fn prompt_allowed(app: &SlideApp) -> bool {
-    app.dialog.is_none()
-        && app.palette.is_none()
+    !app.updates_rt.dialogs_open
+        && !app.palette_open
         && app.show.is_none()
         && app.session.active().is_none_or(|d| d.composition.is_none())
         && !quit_is_pending(app)
+}
+
+/// While the restart prompt is up, the slide, the ribbon and the shortcuts get no keyboard input:
+/// craft reads keys before the app's pass, so they are dropped from the raw input. Escape stays,
+/// and puts the prompt off as Later does.
+// ponytail: the prompt's buttons take the pointer only (no Tab/Space), add keys here if it needs them.
+pub(crate) fn hold_keys(app: &mut SlideApp, raw: &mut egui::RawInput) {
+    if !app.updates_rt.modal {
+        return;
+    }
+    let escape = raw.events.iter().any(|e| matches!(e, egui::Event::Key { key: egui::Key::Escape, pressed: true, .. }));
+    if escape {
+        app.updates_rt.visible = false;
+    }
+    raw.events.retain(|e| {
+        !matches!(
+            e,
+            egui::Event::Key { .. }
+                | egui::Event::Text(_)
+                | egui::Event::Ime(_)
+                | egui::Event::Copy
+                | egui::Event::Cut
+                | egui::Event::Paste(_)
+                | egui::Event::PasteImage(_)
+                | egui::Event::MiddleClickPaste { .. }
+        )
+    });
 }
 
 pub(crate) fn show(app: &mut SlideApp, ctx: &egui::Context) {

@@ -3,23 +3,17 @@
 # Escapes: \n for a line break. `korean_coverage_*` tests skip these strings; `keep_english_entries_are_still_in_source`
 # fails when an entry is no longer interface text in src/ (delete the line then).
 
-RRGGBB	the hex colour code's digit pattern (colour codes stay as written)
 Aa	sample letters drawn in an icon and the theme previews (icons/draw.rs, ribbon/design.rs), not wording
 I. II. III.	numbering scheme samples (Home › Numbering): the numerals show the style, not wording
 i. ii. iii.	numbering scheme sample, as above
 A. B. C.	numbering scheme sample, as above
 a) b) c)	numbering scheme sample, as above
 a. b. c.	numbering scheme sample, as above
-Abc	sample letters drawn on the Quick Styles tiles (ribbon/galleries.rs), not wording
-Custom Show 1	the default name typed into Custom Shows › New show name: it becomes the show's name saved in the document
 AaBbCcDd	sample letters drawn in the Font dialog's preview, not wording
 MIT OR Apache-2.0 · © 2026 ArtCraft Team and the DeckCraft contributors	About's copyright and licence notice: the legal text stays as written
 DeckCraft	the built-in theme named after the original app (Photo Album › Album theme; the theme data keeps it), as the theme gallery shows it
 Slide	the app's own name (lib.rs APP_NAME): window titles and dialogs show it as is
-ArrowLeft	an egui key name sent to the show as a key id (presenter.rs), not shown
-ArrowRight	an egui key name sent to the show as a key id (presenter.rs), not shown
 A-	Presenter View's smaller-notes button: the letter and the sign show the step, not wording
-A−	Presenter View's smaller-notes button (the web popup's), as above
 English (Australia)	the language's own name in the proofing language list (canvas/squiggles.rs LANGS); each language is listed in itself
 English (Canada)	the language's own name in the proofing language list, as above
 Español (España)	the language's own name in the proofing language list, as above
@@ -41,3 +35,12 @@ Srpski (latinica)	the language's own name in the proofing language list, as abov
 Türkçe	the language's own name in the proofing language list, as above
 DeckCraft Presentation (*.deckcraft)	the file format's name ("DeckCraft Presentation") and its extension stay as written (Save As and Export › Change File Type)
 PDF (*.pdf)	a file format's name and extension, nothing to translate (Save As and Export › Change File Type)
+Escape	a key name the slide-show tool reports for its keys (canvas/tool.rs), not wording
+End	a key name the slide-show tool reports for its keys (canvas/tool.rs), not wording
+PageUp	a key name the slide-show tool reports for its keys (canvas/tool.rs), not wording
+PageDown	a key name the slide-show tool reports for its keys (canvas/tool.rs), not wording
+JustifyLow	a paragraph alignment value of the control protocol (dialogs/protocol_fields.rs), not wording
+FirstLine	a paragraph indent value of the control protocol (dialogs/protocol_fields.rs), not wording
+DeckCraft Nightly	the upstream Nightly channel's name (flavor.rs); Slide ships no Nightly
+textEditor: Cmd+[	a keytip id of the command catalog (app/catalog.rs), not shown
+textEditor: Cmd+]	a keytip id of the command catalog (app/catalog.rs), not shown

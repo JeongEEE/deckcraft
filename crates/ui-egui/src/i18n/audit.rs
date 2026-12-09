@@ -93,6 +93,7 @@ pub struct Candidate {
 
 /// Calls that draw their text arguments (matched by the last path segment or `Type::new`).
 const DISPLAY: &[&str] = &[
+    "tl!",
     "label",
     "button",
     "small_button",
@@ -187,7 +188,8 @@ const EGUI_PATHS: &[&str] = &[
 ];
 
 /// The calls that look a string up (`fmt` only fills placeholders, so it is passed through).
-const TRANSLATE: &[&str] = &["t", "tc", "tn"];
+// `tl!`: upstream's lookup macro (craft-i18n), which marks the text for the catalogs too.
+const TRANSLATE: &[&str] = &["t", "tc", "tn", "tl!"];
 
 /// Calls that hand a string on unchanged: look further out.
 const TRANSPARENT: &[&str] =

@@ -2058,8 +2058,7 @@ show	All	전체 보기
 # Messages only a script can meet (a missing or malformed parameter) stay English.
 	Flip is not available for a Diagram graphic; use `smartArt.layout` to change how it is laid out	다이어그램 그래픽은 뒤집을 수 없습니다. 배치를 바꾸려면 `smartArt.layout`을 쓰세요
 	a master needs at least one layout	마스터에는 레이아웃이 하나 이상 있어야 합니다
-	a photo album holds at most 48 pictures or text boxes	사진 앨범에는 그림이나 텍스트 상자를 48개까지 넣을 수 있습니다
-	a text box needs some text	텍스트 상자에 텍스트를 입력하세요
+	A text box needs some text	텍스트 상자에 텍스트를 입력하세요
 	add at least one picture or text box	그림이나 텍스트 상자를 하나 이상 추가하세요
 	an outline keeps at least two points	경로에는 점이 두 개 이상 있어야 합니다
 	both shapes need connection sites (lines and groups have none)	두 도형 모두 연결 지점이 있어야 합니다 (선과 그룹에는 없습니다)
@@ -2110,11 +2109,10 @@ show	All	전체 보기
 	select two or more shapes (not lines, groups, tables or charts)	도형을 두 개 이상 선택하세요 (선, 그룹, 표, 차트 제외)
 	slide background fill applies to shapes and text boxes	슬라이드 배경 채우기는 도형과 텍스트 상자에만 쓸 수 있습니다
 	slides use this layout	이 레이아웃을 쓰는 슬라이드가 있습니다
-	text is longer than 400 characters	텍스트가 400자보다 깁니다
 	that cell isn't merged	그 셀은 병합되어 있지 않습니다
 	that photo album is no longer in this presentation	그 사진 앨범은 이제 이 프레젠테이션에 없습니다
 	that side of the point has no handle	점의 그쪽에는 핸들이 없습니다
-	the album is larger than 64 MB	앨범이 64MB보다 큽니다
+	The album is larger than 64 MB	앨범이 64MB보다 큽니다
 	the first point ends no segment	첫 점에서 끝나는 세그먼트가 없습니다
 	the first point of an open outline ends no segment	열린 경로의 첫 점에서 끝나는 세그먼트는 없습니다
 	the line doesn't divide any cell	그 선은 어떤 셀도 나누지 않습니다
@@ -2638,3 +2636,81 @@ file	Outline	개요
 	Couldn't open {name}: {e}	{name}을(를) 열 수 없습니다: {e}
 	Recovered {n} unsaved presentation from the last session	지난 세션에서 저장하지 않은 프레젠테이션 {n}개를 복구했습니다
 	Recovered {n} unsaved presentations from the last session	지난 세션에서 저장하지 않은 프레젠테이션 {n}개를 복구했습니다
+
+# 0.20 (upstream merge, 2026-12): the craft framework port's new wording in this crate — the
+# File tab, the Draw and Slide Show tabs, Format Shape, Selection, Animation, Presenter View,
+# Options, the statuses (through t_dynamic) and the command catalog
+	AI Integrations	AI 통합
+	Agents use Slide without a window. The ArtCraft Launcher's Settings › AI agents switch lets them into the open window once the suite's AI-MCP flag is on.	에이전트는 창 없이 Slide를 사용합니다. ArtCraft Launcher의 설정 › AI 에이전트 스위치를 켜면, 제품군의 AI-MCP 플래그가 켜진 뒤 열린 창에도 들어올 수 있습니다.
+	Apply to	적용 대상
+	Blank presentation	빈 프레젠테이션
+	Color to dark	색에서 어둡게
+	Color to shade	색에서 음영으로
+	Color to transparent	색에서 투명으로
+	Command unavailable	명령을 사용할 수 없음
+	Compressed {count} picture(s): {before} KB → {after} KB	그림 {count}개 압축: {before} KB → {after} KB
+	Copy shapes to keep their source formatting.	원본 서식을 유지하도록 도형을 복사합니다.
+	Copy shapes to paste them as a picture.	그림으로 붙여 넣도록 도형을 복사합니다.
+	Could not save settings: {error}	설정을 저장할 수 없습니다: {error}
+	Couldn't save AutoRecover information: {error}	자동 복구 정보를 저장할 수 없습니다: {error}
+	Current slide	현재 슬라이드
+	Custom character	사용자 지정 문자
+	Custom show	사용자 지정 쇼
+	Dash dot	파선-점선
+	Downloaded {name}	{name}을(를) 다운로드했습니다
+	File type	파일 형식
+	Fill type	채우기 유형
+	Follow Path transforms	경로 따라가기 변환
+	Height (cm):	높이(cm):
+	Height (pt):	높이(pt):
+	Height (px):	높이(px):
+	Hide {row}	{row} 숨기기
+	Hyperlink…	하이퍼링크…
+	Ink to Math	잉크를 수식으로
+	Ink to Text	잉크를 텍스트로
+	Learn More	자세히 알아보기
+	Light through color to shade	밝게에서 색을 거쳐 음영으로
+	Light to color	밝게에서 색으로
+	Line type	선 유형
+	Lock {row}	{row} 잠그기
+	Long dash	긴 파선
+	Measurement units	측정 단위
+	Media Options	미디어 옵션
+	New presentations	새 프레젠테이션
+	On Click Of	클릭할 대상
+	Open from	열 위치
+	Page Layout	페이지 레이아웃
+	Pens	펜
+	Plan\nBuild\nLaunch	계획\n구축\n출시
+	Presenter popup was blocked. Use Open presenter window to retry.	발표자 팝업이 차단되었습니다. 발표자 창 열기로 다시 시도하세요.
+	Presenter window is closed.	발표자 창이 닫혀 있습니다.
+	Presenter window is unavailable.	발표자 창을 사용할 수 없습니다.
+	Presenter window update exceeds the message size limit.	발표자 창 업데이트가 메시지 크기 제한을 넘었습니다.
+	Radial light to shade	방사형 밝게에서 음영으로
+	Rehearse	예행 연습
+	Replacements	바꿀 항목
+	Ribbon	리본
+	Round dot	둥근 점선
+	Saturation {n}%	채도 {n}%
+	Search commands	명령 검색
+	Seconds	초
+	Set Guides	안내선 설정
+	Show Options	쇼 옵션
+	Show {row}	{row} 표시
+	Size (% of text)	크기(텍스트 대비 %)
+	Slides Per Page: {n}	페이지당 슬라이드 수: {n}
+	Slides per Handout Page	유인물 페이지당 슬라이드 수
+	Start at	시작 번호
+	Starter templates	기본 서식 파일
+	System language	시스템 언어
+	The file path is not valid Unicode; rename the file and open it again.	파일 경로가 올바른 유니코드가 아닙니다. 파일 이름을 바꾼 뒤 다시 여세요.
+	The file picker did not return an open file	파일 선택기가 열린 파일을 돌려주지 않았습니다
+	This presentation has no custom shows.	이 프레젠테이션에는 사용자 지정 쇼가 없습니다.
+	Unlock {row}	{row} 잠금 해제
+	Unsupported system file action: {action}	지원하지 않는 시스템 파일 동작: {action}
+	Warp transforms	휘기 변환
+	Width (cm):	너비(cm):
+	Width (pt):	너비(pt):
+	Width (px):	너비(px):
+	Your name (comments)	이름(댓글)
+link	Slide	슬라이드
