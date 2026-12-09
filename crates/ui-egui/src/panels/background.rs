@@ -33,7 +33,7 @@ pub(super) fn background(app: &mut SlideApp, ui: &mut Ui) {
     let mut section = Section::fixed(Word::plain(tl!("Fill"))).show(ui, |ui, _| {
         let mut commands = Vec::new();
         let mut pick_picture = false;
-        let group = RadioGroup::new(Word::plain("Background fill"), Bind::given(kind)).show(ui, |ui, _| {
+        let group = RadioGroup::new(Word::plain(tl!("Background fill")), Bind::given(kind)).show(ui, |ui, _| {
             Stack::new().show(ui, |ui, _| {
                 for (label, value) in [
                     ("Solid fill", "solid"),
@@ -42,7 +42,7 @@ pub(super) fn background(app: &mut SlideApp, ui: &mut Ui) {
                     ("Pattern fill", "pattern"),
                     ("Follow the layout", "auto"),
                 ] {
-                    Radio::new(value).label(Word::plain(label)).show(ui);
+                    Radio::new(value).label(Word::plain(tl!(label))).show(ui);
                 }
             });
         });

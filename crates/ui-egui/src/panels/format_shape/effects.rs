@@ -131,7 +131,19 @@ fn preset_label(name: &str) -> String {
 }
 
 fn three_d_combo(app: &mut SlideApp, ui: &mut Ui, label: &'static str, key: &str, current: &str, options: &[&str]) {
-    let entries: Vec<_> = options.iter().map(|&option| Entry::new(option.to_owned(), preset_label(option))).collect();
+    // Slide: a preset reads its `bevel`, `camera`, `material` or `light` row (keyed by the id), else the id spelt out.
+    let context = match key {
+        "bevelTop" | "bevelBottom" => "bevel",
+        "camera" | "material" => key,
+        _ => "light",
+    };
+    let entries: Vec<_> = options
+        .iter()
+        .map(|&option| {
+            let shown = crate::i18n::tc(context, option);
+            Entry::new(option.to_owned(), if shown == option { preset_label(option) } else { shown.to_owned() })
+        })
+        .collect();
     let mut output =
         Field::new(Word::plain(label)).show(ui, |ui, _| Select::new(Word::plain(label), Bind::given(current.to_owned()), &entries).show(ui));
     if let Some(value) = output.settle(|_, out| out.events.committed().cloned()).flatten() {

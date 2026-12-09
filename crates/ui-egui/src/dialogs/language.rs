@@ -56,32 +56,35 @@ pub(crate) fn open(app: &SlideApp, ctx: &Context, _params: &Value) -> HostedPara
             "scope",
             tl!("Apply to"),
             ParamKind::radio(
-                vec![("sel".into(), "Selected text".into()), ("all".into(), "Whole presentation".into())],
+                vec![("sel".into(), tl!("Selected text").into()), ("all".into(), tl!("Whole presentation").into())],
                 Some(if has_selection { "sel" } else { "all" }.into()),
             ),
         )
         .options_in_row();
         if !has_selection {
-            scope = scope.disabled_option("sel", "Select text or a shape to apply a language to selected text.");
+            scope = scope.disabled_option("sel", tl!("Select text or a shape to apply a language to selected text."));
         }
         let rows = rows.clone();
         let params = vec![
             scope,
-            Param::custom("lang", "Language", move |ui, fields, _| {
-                let heading =
-                    Text::new(if fields.text("scope") == Some("all") { "Mark all text in the presentation as:" } else { "Mark selected text as:" })
-                        .show(ui);
+            Param::custom("lang", tl!("Language"), move |ui, fields, _| {
+                let heading = Text::new(tl!(if fields.text("scope") == Some("all") {
+                    "Mark all text in the presentation as:"
+                } else {
+                    "Mark selected text as:"
+                }))
+                .show(ui);
                 let current = fields.text("lang").and_then(|tag| rows.iter().find(|row| row.1.eq_ignore_ascii_case(tag))).map(|row| row.1.clone());
                 let mut selection = current.clone().map_or_else(Selection::default, Selection::single);
                 let source = keyed(&rows, |row| row.1.clone()).with_text(|row| std::borrow::Cow::Borrowed(row.0.as_str()));
-                let out = List::new("Language").select(SelectMode::Single).max_rows(10).selection(Bind::bound(&mut selection)).show_items(
+                let out = List::new(tl!("Language")).select(SelectMode::Single).max_rows(10).selection(Bind::bound(&mut selection)).show_items(
                     ui,
                     &source,
                     &mut |tag, _| {
                         let row = rows.iter().find(|row| &row.1 == tag);
                         let mut item = ListRow::new(row.map_or_else(|| tag.clone(), |row| row.0.clone()));
                         if row.is_some_and(|row| row.2) {
-                            item = item.detail("(dictionary)");
+                            item = item.detail(tl!("(dictionary)"));
                         }
                         item
                     },

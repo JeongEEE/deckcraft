@@ -72,7 +72,7 @@ fn format_tabs(app: &mut SlideApp, ui: &mut Ui, sh: &Shape) {
     if matches!(sh.kind, ShapeKind::Picture { .. }) {
         entries.push(Entry::new("picture".to_owned(), Word::plain(tl!("Picture"))).icon(IconSpec::svg(Icon::Picture.id())));
     }
-    Segmented::new(Word::plain("Format options"), Bind::bound(&mut app.ui.format_tab), &entries).show(ui);
+    Segmented::new(Word::plain(tl!("Format options")), Bind::bound(&mut app.ui.format_tab), &entries).show(ui);
 }
 
 /// A group keeps no slide background fill of its own. It shows Slide background fill when every
@@ -237,7 +237,7 @@ fn radios(ui: &mut Ui, label: &'static str, current: &str, items: &[(&'static st
     let mut group = RadioGroup::new(Word::plain(crate::i18n::t(label)), Bind::given(current.to_owned())).id_salt(label).show(ui, |ui, _| {
         Stack::new().show(ui, |ui, _| {
             for (name, value) in items {
-                Radio::new((*value).to_owned()).label(Word::plain(name)).show(ui);
+                Radio::new((*value).to_owned()).label(Word::plain(crate::i18n::t(name))).show(ui);
             }
         });
     });
@@ -245,7 +245,7 @@ fn radios(ui: &mut Ui, label: &'static str, current: &str, items: &[(&'static st
 }
 
 fn checkbox(ui: &mut Ui, label: &'static str, value: bool) -> Option<bool> {
-    Checkbox::new(Bind::given(value)).label(Word::plain(label)).show(ui).events.committed().copied()
+    Checkbox::new(Bind::given(value)).label(Word::plain(crate::i18n::t(label))).show(ui).events.committed().copied()
 }
 
 /// Renders the shape-format pane's fill, effects, size, text and picture controls.

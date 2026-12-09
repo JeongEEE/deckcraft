@@ -31,7 +31,7 @@ pub fn title_bar(app: &mut SlideApp, ui: &mut egui::Ui, _cx: &mut BodyCx<'_>) {
                 .icon(Icon::CommentsBubble.id())
                 .icon_only()
                 .show(ui);
-            Button::command(CommandRef::new("show.fromCurrent")).label(tl!("  Present  ").trim()).variant(Variant::PRIMARY).show(ui);
+            Button::command(CommandRef::new("show.fromCurrent")).label(tl!("Present")).variant(Variant::PRIMARY).show(ui);
             IconButton::command(Icon::Search.id(), "app.palette").label(tl!("Search commands")).show(ui);
         },
     );

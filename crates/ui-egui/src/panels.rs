@@ -84,7 +84,8 @@ impl Content<'_, '_> {
                 "format" => &words.format,
                 "background" => &words.background,
                 "animation" => &words.animation,
-                "selection" => &words.selection,
+                // Slide fork: the pane's own row ("Selection" alone is the selection itself).
+                "selection" => return Label::from(crate::i18n::tc("pane", "Selection")),
                 "comments" => &words.comments,
                 "designer" => &words.designer,
                 "smartart" => &words.smartart,

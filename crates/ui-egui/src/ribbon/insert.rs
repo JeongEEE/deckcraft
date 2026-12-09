@@ -19,6 +19,10 @@ use egui::{Color32, Rect, Ui, pos2};
 use serde_json::json;
 use std::sync::OnceLock;
 
+/// Slide fork: the Symbols group's dialogs, whose English captions the Quick Access Toolbar saves
+/// (a right-click names only `app.dialog`, whose catalogue label is "Open Dialog").
+pub(crate) const DIALOG_BUTTONS: [(&str, Icon, &str); 2] = [("equation", Icon::Equation, "Equation"), ("symbol", Icon::Symbol, "Symbol")];
+
 fn photo_album_button(app: &mut SlideApp, ui: &mut Ui) {
     let entries = [
         Entry::new("insert.photoAlbum", tl!("New Photo Album…")).enabled(commands::resolve(ui.ctx(), "insert.photoAlbum").enabled),
@@ -78,7 +82,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .tooltip(TooltipSpec::new(tl!("Screenshot")).disabled_text(tl!("Screenshot (not available yet)")))
             .show(ui);
     });
-    row.group(RibbonGroup::new("illustrations", "Illustrations", Icon::Shapes.id().into()), |ui| {
+    row.group(RibbonGroup::new("illustrations", tl!("Illustrations"), Icon::Shapes.id().into()), |ui| {
         let shapes = Button::new(tl!("Shapes"))
             .icon(Icon::Shapes.id())
             .arrangement(Arrangement::Stacked)
@@ -191,7 +195,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         Button::command("insert.slideNumber").icon(Icon::SlideNumber.id()).arrangement(Arrangement::Stacked).show(ui);
     });
     row.group(RibbonGroup::new("symbols", tl!("Symbols"), Icon::Symbol.id().into()), |ui| {
-        for (id, icon, label) in [("equation", Icon::Equation, "Equation"), ("symbol", Icon::Symbol, "Symbol")] {
+        for (id, icon, label) in DIALOG_BUTTONS {
             Button::command(CommandRef::with_params("app.dialog", json!({"id": id})))
                 .label(tl!(label))
                 .icon(icon.id())

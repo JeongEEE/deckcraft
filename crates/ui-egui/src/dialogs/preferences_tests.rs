@@ -177,20 +177,18 @@ fn options_cancel_keeps_a_saved_language_this_build_does_not_offer() {
 /// Options › Language switches the interface from the next frame, the saved tab stays its
 /// English id, and cancelling puts the language back.
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn the_language_setting_switches_the_interface_and_cancel_restores_it() {
     let mut h = harness(Session::with_new(), Services::default());
     // Names are checked, not glyphs: a build without craft-fonts has no Hangul face.
     h.ctx.set_missing_glyph_policy(egui::MissingGlyphPolicy::Tofu);
     assert_eq!(h.state().ui.language, crate::i18n::AUTO);
     open_options(&mut h);
-    h.get_by_role_and_label(egui::accesskit::Role::ComboBox, "Language").click();
-    h.run_steps(2);
-    h.get_by_label("한국어").click();
+    // 0.20: with few languages Options lists them as radio buttons, not a dropdown.
+    h.get_by_role_and_label(egui::accesskit::Role::RadioButton, "한국어").click();
     h.run_steps(3);
     assert_eq!(h.state().ui.language, "ko");
     assert!(h.query_all_by_label("홈").next().is_some(), "the Home tab is drawn in Korean");
-    assert!(h.query_all_by_label("언어").next().is_some(), "and so is the Language dropdown");
+    assert!(h.query_all_by_label("인터페이스 언어").next().is_some(), "and so is the language setting");
     assert_eq!(h.state().ui.tab, "Home", "the saved tab keeps its English id");
 
     // Esc cancels like the Cancel button (whose label a later change translates).

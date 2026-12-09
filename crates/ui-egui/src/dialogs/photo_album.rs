@@ -92,7 +92,7 @@ impl DisplayOrder<usize> for AlbumRows<'_> {
 impl ItemSource<usize> for AlbumRows<'_> {}
 
 fn choice(key: &str, label: &str, default: &str, options: &[(&str, &str)]) -> Param {
-    let options = options.iter().map(|(id, name)| ((*id).into(), Label::from((*name).to_string()))).collect();
+    let options = options.iter().map(|(id, name)| ((*id).into(), Label::from(crate::i18n::t(name).to_string()))).collect();
     Param::new(key, Label::from(label.to_string()), ParamKind::choice(options, Some(default.into())))
 }
 
@@ -128,7 +128,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                     let mut edited = false;
                     let mut selection = sel.map(Selection::single).unwrap_or_default();
                     Text::new(tl!("Pictures in album")).show(ui);
-                    let output = List::new("Pictures in album")
+                    let output = List::new(tl!("Pictures in album"))
                         .select(SelectMode::Single)
                         .selection(Bind::bound(&mut selection))
                         .min_rows(5)

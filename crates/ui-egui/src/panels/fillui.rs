@@ -279,7 +279,7 @@ pub(crate) fn gradient_editor(app: &mut crate::SlideApp, ui: &mut Ui, label: &st
     }
 
     let mut stops = to_stops(g, sc);
-    let editor = GradientEditor::<()>::new(label.to_owned(), Bind::bound(&mut stops))
+    let editor = GradientEditor::<()>::new(crate::i18n::t(label).to_owned(), Bind::bound(&mut stops))
         .rules(StopRules::new(StopRows::Combined).stops(2, 10))
         .midpoints(false)
         .fields(true)

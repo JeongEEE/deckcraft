@@ -107,9 +107,9 @@ pub(super) fn print(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &
             Text::new(tl!("Settings")).role(TypeRole::Heading).show(ui);
             FieldGroup::new(tl!("Settings")).show(ui, |ui, _| {
                 let scopes = [
-                    Entry::new(PrintScope::All, "Print All Slides"),
-                    Entry::new(PrintScope::Current, "Print Current Slide"),
-                    Entry::new(PrintScope::Custom, "Custom Range"),
+                    Entry::new(PrintScope::All, tl!("Print All Slides")),
+                    Entry::new(PrintScope::Current, tl!("Print Current Slide")),
+                    Entry::new(PrintScope::Custom, tl!("Custom Range")),
                 ];
                 Field::new(tl!("Print range")).show(ui, |ui, _| {
                     range_changed |= Select::new(tl!("Print range"), Bind::bound(&mut bs.print_scope), &scopes).show(ui).value().is_some();
@@ -121,7 +121,7 @@ pub(super) fn print(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &
                         range_changed = true;
                     }
                 });
-                let layouts: Vec<_> = LAYOUTS.iter().map(|(id, label)| Entry::new(*id, *label)).collect();
+                let layouts: Vec<_> = LAYOUTS.iter().map(|(id, label)| Entry::new(*id, tl!(*label))).collect();
                 Field::new(tl!("Print layout")).show(ui, |ui, _| {
                     Select::new(tl!("Print layout"), Bind::bound(&mut bs.print_layout), &layouts).show(ui);
                 });
@@ -129,7 +129,7 @@ pub(super) fn print(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &
                 Field::new(tl!("Paper size")).show(ui, |ui, _| {
                     Select::new(tl!("Paper size"), Bind::bound(&mut bs.print_paper), &paper).enabled(bs.print_layout != "slides").show(ui);
                 });
-                let orientations = [Entry::new(false, "Portrait Orientation"), Entry::new(true, "Landscape Orientation")];
+                let orientations = [Entry::new(false, tl!("Portrait Orientation")), Entry::new(true, tl!("Landscape Orientation"))];
                 Field::new(tl!("Orientation")).show(ui, |ui, _| {
                     Select::new(tl!("Orientation"), Bind::bound(&mut bs.print_landscape), &orientations)
                         .enabled(bs.print_layout != "slides")
@@ -138,7 +138,7 @@ pub(super) fn print(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &
             });
             range_changed |= Checkbox::new(Bind::bound(&mut bs.print_hidden)).label(tl!("Print Hidden Slides")).show(ui).value().is_some();
             Checkbox::new(Bind::bound(&mut bs.print_frame)).label(tl!("Frame Slides")).show(ui);
-            if Link::new("Edit Header & Footer").show(ui).clicked() {
+            if Link::new(tl!("Edit Header & Footer")).show(ui).clicked() {
                 let _ = app.run("app.dialog", json!({"id": "headerFooter"}));
             }
         });
@@ -253,7 +253,7 @@ fn preview(ui: &mut Ui, bs: &mut Backstage, doc: Arc<deckcraft_model::Presentati
         }
     };
     Stack::new().sizing(Sizing::FillWidth).gap(Gap::Row).show(ui, |ui, _| {
-        Picture::painter("Print preview", ThumbAspect::from_ratio(pw / ph.max(1.0)), paint_page).extent(PictureSize::Fit).show(ui);
+        Picture::painter(tl!("Print preview"), ThumbAspect::from_ratio(pw / ph.max(1.0)), paint_page).extent(PictureSize::Fit).show(ui);
         // PanePager reports only the input delivered to this pass; a second pass cannot repeat its step.
         match (PanePager {
             shown: if count == 0 { 0 } else { index + 1 },
@@ -279,7 +279,7 @@ fn choose(
     rows: &[(&'static str, &'static str, &'static str, Option<Icon>)],
     current: &'static str,
 ) -> &'static str {
-    let source = keyed(rows, |row| row.0).with_text(|row| std::borrow::Cow::Borrowed(row.1));
+    let source = keyed(rows, |row| row.0).with_text(|row| std::borrow::Cow::Borrowed(tl!(row.1)));
     let output = List::new(tl!(label))
         .select(SelectMode::Single)
         .sizing(Sizing::Content)
@@ -287,9 +287,9 @@ fn choose(
         .selection(Bind::given(Selection::single(current)))
         .show_items(ui, &source, &mut |key, _| {
             let (_, label, detail, icon) = rows.iter().find(|row| row.0 == *key).copied().unwrap_or(("", "", "", None));
-            let mut row = ListRow::new(label);
+            let mut row = ListRow::new(tl!(label));
             if !detail.is_empty() {
-                row = row.lines(detail);
+                row = row.lines(tl!(detail));
             }
             if let Some(icon) = icon {
                 row = row.icon(icon.id().into());

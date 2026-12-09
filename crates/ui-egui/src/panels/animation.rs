@@ -98,7 +98,7 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
         (false, Some(_)) => "▶ Play From",
         (false, None) => "▶ Play All",
     };
-    if Button::new(label).show(ui).clicked() {
+    if Button::new(tl!(label)).show(ui).clicked() {
         let params = match (playing, from) {
             (false, Some(i)) => json!({"on": true, "from": i}),
             _ => json!({"on": !playing}),

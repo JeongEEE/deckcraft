@@ -276,7 +276,6 @@ fn korean_harness() -> egui_kittest::Harness<'static, crate::SlideApp> {
 /// Clicking a ribbon tab by its Korean name saves its English id, and a ribbon button added to
 /// the Quick Access Toolbar from Korean saves its command and English label.
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn tab_id_stays_english_in_korean() {
     use egui_kittest::kittest::Queryable;
     let mut h = korean_harness();
@@ -295,16 +294,16 @@ fn tab_id_stays_english_in_korean() {
     assert!(h.query_all_by_label_contains("수식").count() >= 2, "the toolbar shows the added button in Korean");
 }
 
-/// A ribbon button's tooltip (its label and shortcut, made by `ribbon::tip`) is in Korean.
+/// A ribbon button's tooltip (its label and shortcut, made by `ribbon::tip`) is in Korean. 0.20 shows it
+/// after a longer hover, and not over a text button whose label fits (Cut): an icon button is hovered.
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn ribbon_tooltips_are_korean() {
     use egui_kittest::kittest::Queryable;
     let mut h = korean_harness();
-    h.get_by_role_and_label(egui::accesskit::Role::Button, "잘라내기").hover();
-    h.run_steps(5);
-    assert!(h.query_by_label_contains("잘라내기 (").is_some(), "the Cut button's tooltip is translated");
-    assert!(h.query_by_label_contains("Cut (").is_none());
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "굵게").hover();
+    h.run_steps(90);
+    assert!(h.query_by_label_contains("굵게 (").is_some(), "the Bold button's tooltip is translated");
+    assert!(h.query_by_label_contains("Bold (").is_none());
 }
 
 /// Every interface string of the remaining ribbon tabs (Slide Show, Review, View) and the
@@ -603,16 +602,21 @@ fn korean_coverage_dialogs_all() {
 /// Choice lists the audit only checks for a row (arrays, a match, a helper that takes them):
 /// Paragraph's line spacing, the tab kinds and the Photo Album lists show translated.
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn dialogs_2_choice_lists_are_korean() {
     use egui_kittest::kittest::Queryable;
     for en in ["Single", "1.5 lines", "Double", "Multiple", "Exactly", "Left", "Center", "Right", "Decimal"] {
         assert!(has_ko(en), "{en:?} has a Korean row");
     }
     let mut h = korean_harness();
-    h.state_mut().run("app.dialog", serde_json::json!({"id": "tabs"})).unwrap();
+    // 0.20: app.dialog hands Tabs to format.tabs, which needs a text selection; given its stops it
+    // opens, and lists the kinds once a stop is chosen.
+    h.state_mut().open_dialog("tabs", serde_json::json!({"tabs": [{"pos": 72.0, "align": "dec"}]}));
     h.run_steps(3);
-    assert!(h.query_by_label(t("Decimal")).is_some() && h.query_by_label("Decimal").is_none(), "the tab kinds are Korean");
+    // 0.20 shows the chosen stop's kind in the Alignment dropdown.
+    assert!(
+        h.query_by_value(t("Decimal")).is_some() && h.query_by_value("Decimal").is_none() && h.query_by_label("Decimal").is_none(),
+        "the tab kinds are Korean"
+    );
     h.state_mut().run("app.dialog", serde_json::json!({"id": "paragraph"})).unwrap();
     h.run_steps(3);
     let combos: Vec<Option<String>> = h.query_all_by_role(egui::accesskit::Role::ComboBox).map(|n| n.value()).collect();
@@ -789,12 +793,12 @@ fn compress_status_is_translated() {
 }
 
 /// The status message stays English in `app.status` (the control channel reports it) and is
-/// translated as the status bar draws it; the bar's own controls, the toasts and egui's own names
-/// ("Resize panel", "Close window") are Korean too.
+/// translated as the status bar draws it; the bar's own controls, the toasts and a dialog's close
+/// button are Korean too. 0.20: the language is a link named by the language and described as 언어,
+/// and egui's "Resize panel" and "Close window" nodes are gone (craft draws both).
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn status_bar_translates_at_draw_time() {
-    use egui_kittest::kittest::Queryable;
+    use egui_kittest::kittest::{NodeT, Queryable};
     let mut h = korean_harness();
     let msg = "command `edit.undo` is not available right now: nothing to undo";
     h.state_mut().set_status(msg);
@@ -806,33 +810,23 @@ fn status_bar_translates_at_draw_time() {
     assert!(h.query_by_label_contains("Aptos 글꼴이 설치되어 있지 않습니다").is_some(), "the toast is Korean");
     assert!(h.query_by_value(t("Slide 1 of 1")).is_none());
     assert!(h.query_by_value(&fmt(t("Slide {n} of {total}"), &[("n", "1"), ("total", "1")])).is_some(), "the slide counter");
-    for en in [
-        "Language",
-        "Fit slide to current window",
-        "Zoom level",
-        "Zoom In",
-        "Zoom Out",
-        "Reading View",
-        "Slide Sorter",
-        "Normal",
-        "Notes",
-        "Comments",
-    ] {
+    assert!(h.query_all_by_label("Language").next().is_none(), "no English Language");
+    assert!(
+        h.query_all_by_role(egui::accesskit::Role::Link).any(|n| n.accesskit_node().description().as_deref() == Some(t("Language"))),
+        "the language link is described as {:?}",
+        t("Language")
+    );
+    for en in ["Fit slide to current window", "Zoom level", "Zoom In", "Zoom Out", "Reading View", "Slide Sorter", "Normal", "Notes", "Comments"] {
         assert!(h.query_all_by_label(en).next().is_none(), "{en:?} is shown in English");
         assert!(h.query_all_by_label(t(en)).next().is_some(), "{en:?} is shown as {:?}", t(en));
     }
     assert!(h.query_by_role_and_label(egui::accesskit::Role::Slider, t("Zoom")).is_some());
     assert_eq!(h.query_all_by_label("Slide Show").count(), 0, "no English Slide Show (status bar and ribbon tab)");
-    assert!(
-        h.query_all_by_label("Resize panel").next().is_none() && h.query_all_by_label(t("Resize panel")).next().is_some(),
-        "egui's splitter name"
-    );
+    assert!(h.query_all_by_label("Resize panel").next().is_none(), "no English splitter name");
     h.state_mut().run("app.dialog", serde_json::json!({"id": "font"})).unwrap();
     h.run_steps(3);
-    assert!(
-        h.query_all_by_label("Close window").next().is_none() && h.query_all_by_label(t("Close window")).next().is_some(),
-        "egui's window close button"
-    );
+    assert!(h.query_all_by_label("Close window").next().is_none() && h.query_all_by_label("Close").next().is_none(), "no English close button");
+    assert!(h.query_all_by_label(t("Close")).next().is_some(), "the dialog's close button says {:?}", t("Close"));
 }
 
 /// An empty title placeholder's prompt is drawn in Korean on the canvas (the renderer asks for its
@@ -1047,7 +1041,6 @@ fn template_splits_after_an_id_at_its_first_match() {
 /// layout's id, so the document keeps "Title Slide". A layout the user named like a built-in one
 /// ("Title Only") reads translated in the menu too, and its saved name stays as typed.
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn layout_names_are_translated_for_display_only() {
     use egui_kittest::kittest::Queryable;
     let mut h = korean_harness();
@@ -1101,7 +1094,7 @@ fn shows(h: &egui_kittest::Harness<'_, crate::SlideApp>, s: &str) -> bool {
 /// the side menu's names are all different (Info 정보, About 앱 정보), nothing says `en`.
 fn assert_backstage_frame(h: &egui_kittest::Harness<'_, crate::SlideApp>, page: &str, en: &str) {
     use egui_kittest::kittest::{NodeT, Queryable};
-    // The side menu's width (craft's backstage navigation), with room for its edge.
+    // At most the side menu's width (craft's backstage navigation), with room for its edge.
     let nav_w = 300.0;
     let name = tc("backstage", en);
     // From the back arrow down (the title bar above has its own Home).
@@ -1111,20 +1104,29 @@ fn assert_backstage_frame(h: &egui_kittest::Harness<'_, crate::SlideApp>, page: 
         .filter(|n| n.rect().right() <= nav_w && n.rect().left() < 20.0 && n.rect().top() >= top)
         .filter_map(|n| n.accesskit_node().label())
         .collect();
+    // 0.20: the menu is narrower than nav_w; the page starts where its buttons end.
+    let nav_right = h
+        .query_all_by_role(egui::accesskit::Role::Button)
+        .filter(|n| n.rect().right() <= nav_w && n.rect().left() < 20.0 && n.rect().top() >= top)
+        .map(|n| n.rect().right())
+        .fold(0.0, f32::max);
     let unique: BTreeSet<&String> = menu.iter().collect();
     assert!(menu.len() >= 10 && unique.len() == menu.len(), "{page}: the side menu {menu:?}");
     assert_eq!(menu.iter().filter(|m| *m == name).count(), 1, "{page}: one side-menu entry says {name:?}");
     let heading = |n: &egui_kittest::Node<'_>| {
-        n.rect().left() > nav_w && (n.accesskit_node().label().as_deref() == Some(name) || n.value().as_deref() == Some(name))
+        n.rect().left() >= nav_right && (n.accesskit_node().label().as_deref() == Some(name) || n.value().as_deref() == Some(name))
     };
-    assert!(h.query_all_by_role(egui::accesskit::Role::Label).any(|n| heading(&n)), "{page}: the heading says {name:?}");
+    // 0.20 marks a page title as a heading.
+    let titled =
+        [egui::accesskit::Role::Label, egui::accesskit::Role::Heading].into_iter().any(|role| h.query_all_by_role(role).any(|n| heading(&n)));
+    assert!(titled, "{page}: the heading says {name:?}");
     assert!(!shows(h, en), "{page}: {en:?} is not shown in English");
     assert!(!shows(h, "Back"));
 }
 
 /// What `page` of the File tab shows in Korean (and keeps as written).
 fn assert_backstage_page(h: &egui_kittest::Harness<'_, crate::SlideApp>, page: &str) {
-    use egui_kittest::kittest::Queryable;
+    use egui_kittest::kittest::{NodeT, Queryable};
     match page {
         "new" => {
             for en in ["Blank Presentation", "Harbor", "Briefing", "Templates"] {
@@ -1134,9 +1136,18 @@ fn assert_backstage_page(h: &egui_kittest::Harness<'_, crate::SlideApp>, page: &
             assert!(h.query_by_label("DeckCraft").is_some(), "the DeckCraft theme keeps its name");
         }
         "open" => {
-            assert!(h.query_by_label("Quarterly Review.pptx").is_some(), "the file's name as written");
-            assert!(h.query_all_by_label(t("Remove from Recent")).next().is_some() && !shows(h, "Remove from Recent"));
-            assert!(h.query_by_label(t("Presentations")).is_some() && h.query_by_label(t("Browse")).is_some());
+            // 0.20 names a recent row "{name}, {folder}".
+            assert!(
+                h.query_all_by_role(egui::accesskit::Role::ListItem)
+                    .any(|n| n.accesskit_node().label().is_some_and(|l| l.starts_with("Quarterly Review.pptx"))),
+                "the file's name as written"
+            );
+            // 0.20 names a row's remove button after the file.
+            let remove = fmt(t("Remove {name} from Recent"), &[("name", "Quarterly Review.pptx")]);
+            assert!(h.query_all_by_label(&remove).next().is_some(), "the remove button says {remove:?}");
+            assert!(!shows(h, "Remove Quarterly Review.pptx from Recent") && !shows(h, "Remove from Recent"));
+            // 0.20 shows Presentations twice (the place and its heading).
+            assert!(h.query_all_by_label(t("Presentations")).next().is_some() && h.query_all_by_label(t("Browse")).next().is_some());
         }
         "info" => {
             for en in ["Properties", "Title", "Slides", "Location", "Inspect Presentation", "Manage Presentation"] {
@@ -1175,7 +1186,6 @@ fn assert_backstage_page(h: &egui_kittest::Harness<'_, crate::SlideApp>, page: &
 /// written), Export's tasks and About's appearance menu. Searching New in Korean finds a theme by
 /// its Korean name.
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn backstage_pages_are_korean() {
     use egui_kittest::kittest::Queryable;
     let mut h = korean_harness();
@@ -1289,7 +1299,6 @@ fn new_page_search_in_english_is_unchanged() {
 /// Format Shape › Size & Properties says 기준 for the position's From (its reference point), and the
 /// Selection pane's title is 선택 창 like the other panes' titles.
 #[test]
-#[ignore = "0.20 merge: waits for the Korean recovery task (i18n/known_gaps_0_20.txt)"]
 fn pane_titles_and_position_origin_are_korean() {
     use egui_kittest::kittest::{NodeT, Queryable};
     let mut h = korean_harness();
@@ -1303,7 +1312,8 @@ fn pane_titles_and_position_origin_are_korean() {
     h.state_mut().ui.pane = Some("selection".into());
     h.run_steps(3);
     let title = |n: &egui_kittest::Node<'_>| n.accesskit_node().label().as_deref() == Some("선택 창") || n.value().as_deref() == Some("선택 창");
-    assert!(h.query_all_by_role(egui::accesskit::Role::Label).any(|n| title(&n)), "the Selection pane's title");
+    // 0.20 marks a pane title as a heading.
+    assert!(h.query_all_by_role(egui::accesskit::Role::Heading).any(|n| title(&n)), "the Selection pane's title");
 }
 
 /// Labels and texts on screen that read as English only: an ASCII word, no Hangul. A label that
@@ -1336,7 +1346,9 @@ fn english_on_screen(h: &egui_kittest::Harness<'_, crate::SlideApp>) -> BTreeSet
 /// - `keep_english.txt`'s entries;
 /// - the document's words: its shapes' names (the Selection pane), its title (Info: the file's
 ///   name or the first slide's title);
-/// - font family names (Replace Font, Theme Fonts);
+/// - font family names (Replace Font, Theme Fonts): the document's and the built-in font schemes';
+/// - a section's name with its slide count (`Introduction (2)`, the thumbnails' section headers);
+/// - a colour's hex value (`#2e6fd8`, the gradient stop's colour field);
 /// - the proofing languages' own names (`squiggles::LANGS`), or their tags (`ar-SA`) where the
 ///   interface fonts can't draw the name;
 /// - the AutoCorrect list's English words and the papers' names (Print, `PAPERS`): data shown as written;
@@ -1396,6 +1408,12 @@ fn allowed_english(h: &egui_kittest::Harness<'_, crate::SlideApp>, screen: &str,
             || crate::squiggles::LANGS.iter().any(|(name, tag)| *name == s || *tag == s)
             || deckcraft_engine::cmd::text::AUTOCORRECT.iter().any(|(a, b)| *a == s || *b == s)
             || deckcraft_engine::cmd::file::PAPERS.iter().any(|p| p.1 == s)
+            || deckcraft_engine::fonts::used_fonts(doc).iter().any(|f| f == s)
+            || deckcraft_model::theme::builtin_font_schemes().iter().any(|f| f.major.latin == s || f.minor.latin == s)
+            || s.strip_suffix(')')
+                .and_then(|s| s.rsplit_once(" ("))
+                .is_some_and(|(name, n)| n.parse::<u32>().is_ok() && doc.sections.iter().any(|section| section.name == name))
+            || s.strip_prefix('#').is_some_and(|hex| hex.len() == 6 && hex.chars().all(|c| c.is_ascii_hexdigit()))
     };
     let scheme = |name: &str| {
         deckcraft_model::theme::builtin_themes().iter().any(|t| t.name == name)
@@ -1493,9 +1511,6 @@ fn korean_screens_show_no_untranslated_labels() {
         h.state_mut().run("app.backstage", serde_json::json!({"page": page})).unwrap();
         look(&mut h, &format!("backstage {page}"));
     }
-    // 0.20's known gaps (i18n/known_gaps_0_20.txt) wait for the Korean recovery task; anything else is new.
-    let gaps: Vec<&str> = include_str!("../../i18n/known_gaps_0_20.txt").lines().filter(|l| !l.starts_with("# ")).collect();
-    seen.retain(|s, _| !gaps.contains(&format!("{s:?}").trim_matches('"')));
     let listing: Vec<String> = seen.iter().map(|(s, screen)| format!("  {screen}: {s:?}")).collect();
     assert!(seen.is_empty(), "English on Korean screens (translate it, or add a keep_english.txt entry with its reason):\n{}", listing.join("\n"));
 }

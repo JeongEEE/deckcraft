@@ -77,7 +77,7 @@ pub(crate) fn open(app: &crate::SlideApp, ctx: &egui::Context, _params: &serde_j
                 "orient",
                 Word::plain(tl!("Orientation:")),
                 ParamKind::radio(
-                    vec![("portrait".into(), Word::plain("Portrait").into()), ("landscape".into(), Word::plain("Landscape").into())],
+                    vec![("portrait".into(), Word::plain(tl!("Portrait")).into()), ("landscape".into(), Word::plain(tl!("Landscape")).into())],
                     None,
                 ),
             )

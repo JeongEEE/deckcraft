@@ -180,7 +180,10 @@ fn qat_menu(ui: &mut Ui, request: &RibbonMenuRequest, _cx: &mut BodyCx<'_>, item
             id: cmd.id.clone(),
             params: cmd.params.clone(),
             // The catalogue's English label: a command's state may title it in the interface language.
-            label: resolved.catalog_label.as_deref().unwrap_or(&resolved.label).replace('\n', " "),
+            label: insert::DIALOG_BUTTONS
+                .iter()
+                .find(|(id, ..)| cmd.id == "app.dialog" && cmd.params["id"] == *id)
+                .map_or_else(|| resolved.catalog_label.as_deref().unwrap_or(&resolved.label).replace('\n', " "), |(.., label)| (*label).to_owned()),
             icon: icon.name().into(),
         });
     }
@@ -199,7 +202,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
     let qat_items = app.ui.qat.clone();
     let mut pick = None;
     let mut menu = |ui: &mut Ui, request: &RibbonMenuRequest, cx: &mut BodyCx<'_>| qat_menu(ui, request, cx, &qat_items, &mut pick);
-    let output = Ribbon::new("Ribbon", &tabs, Bind::given(current))
+    let output = Ribbon::new(tl!("Ribbon"), &tabs, Bind::given(current))
         .id(ribbon_id())
         .look(RibbonLook::new(30, 17).tabs(3).row(22).arrow(10).one_line(8).body(RibbonBody::Card).untitled().fit(RibbonFit::Scroll))
         .minimised(Bind::bound(&mut collapsed))

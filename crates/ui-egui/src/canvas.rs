@@ -66,7 +66,7 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut Ui) {
     let strips = (app.ui.ruler && !app.anim_preview_active()).then(|| rulers::rulers(app)).flatten();
     let canvas_id = ui.scope_id().with("slide_canvas");
     let strips_clip = ui.clip_rect().intersect(room);
-    let mut canvas = Canvas::new(Word::plain("Slide canvas"))
+    let mut canvas = Canvas::new(Word::plain(tl!("Slide canvas")))
         .id(canvas_id)
         .document(ViewTarget::new(size).fit_ceiling(scheme.max_device()).scroll(ScrollBounds::FitMargin))
         .view(Bind::given(view))
@@ -83,7 +83,7 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut Ui) {
         let mut ask = None;
         let mut view = space.target();
         let pages = if empty { Vec::new() } else { vec![PageFrame::new(document)] };
-        Pasteboard::new(Word::plain("Slide pasteboard"), &pages).border(PageBorder::Line).show_at(ui, body.rect);
+        Pasteboard::new(Word::plain(tl!("Slide pasteboard")), &pages).border(PageBorder::Line).show_at(ui, body.rect);
         if empty {
             let mut prompt = Text::new(Word::plain("Click to add first slide")).role(TypeRole::Heading).shade(Shade::Muted);
             let extent = prompt.measure_in(ui, Proposal::Width(body.rect.width()));
@@ -127,7 +127,7 @@ pub(crate) fn show(app: &mut SlideApp, ui: &mut Ui) {
         if let Some(response) = response_of(ui, body.resolved.id) {
             context_menu::show(app, ui, &response, ask);
         }
-        let bars = CanvasScrollbars::new(Word::plain("Canvas scroll bars"), Bind::given(view), document)
+        let bars = CanvasScrollbars::new(Word::plain(tl!("Canvas scroll bars")), Bind::given(view), document)
             .bars(ShownBars::Overflowing)
             .show_at(ui, space.view.rect);
         if let Some(next) = bars.view.value() {

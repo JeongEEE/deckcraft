@@ -260,6 +260,9 @@ pub(crate) fn command_states(app: &mut SlideApp) -> CommandStates {
         };
         states.set(def.command.clone(), CommandState::new().enabled(enabled));
     }
+    // Before publish too: a checked row with parameters (a master view's {"toggle": true}) copies its
+    // bare command's state, title included; after it for the rows publish sets anew.
+    translate_labels(app, &mut states);
     crate::ribbon::states::publish(app, &mut states);
     translate_labels(app, &mut states);
     states
