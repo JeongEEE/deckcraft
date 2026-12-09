@@ -102,6 +102,7 @@ impl ThumbSource<ThumbKey> for DeckThumbs {
                 offset: (-f64::from(region.min.x) * width * scale, -f64::from(region.min.y) * height * scale),
                 edit: matches!(key, ThumbKey::Layout { .. }),
                 threads: 0,
+                prompt_text: Some(crate::i18n::t),
                 ..Default::default()
             };
             let image = match key {
