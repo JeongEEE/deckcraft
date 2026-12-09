@@ -1594,3 +1594,18 @@ fn slide_stays_english_only_as_the_app_name() {
         assert!(c.label != "Slide" && !c.menu.contains(&"Slide"), "{} is named or filed under \"Slide\"", c.id);
     }
 }
+
+/// The button at the end of the ribbon tabs folds the ribbon card away and brings it back, named
+/// for what it does next (Slide fork).
+#[test]
+fn ribbon_fold_button_collapses_and_expands() {
+    use egui_kittest::kittest::Queryable;
+    let mut h = korean_harness();
+    assert!(!h.state().ui.ribbon_collapsed);
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "리본 축소").click();
+    h.run_steps(3);
+    assert!(h.state().ui.ribbon_collapsed, "the card is folded away");
+    h.get_by_role_and_label(egui::accesskit::Role::Button, "리본 확장").click();
+    h.run_steps(3);
+    assert!(!h.state().ui.ribbon_collapsed, "and comes back");
+}

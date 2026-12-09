@@ -2,7 +2,8 @@
 
 use craft::menu::ribbon::{RibbonBody, RibbonFit, RibbonLook};
 use craft::menu::{Ribbon, RibbonMenuRequest, RibbonTab};
-use craft::ui::contract::{Bind, BodyCx, Show as _};
+use craft::ui::buttons::IconButton;
+use craft::ui::contract::{Bind, BodyCx, Props as _, Show as _};
 use craft::ui::menu::MenuItem;
 use craft::ui::runtime::commands;
 use deckcraft_engine::Target;
@@ -229,6 +230,7 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
     if collapsed != app.ui.ribbon_collapsed {
         app.ui.ribbon_collapsed = collapsed;
     }
+    fold_button(ui, &output, collapsed);
     if let Some(pick) = pick {
         if pick.remove {
             let _ = qat::command(app, &json!({"remove": pick.id, "params": pick.params}));
@@ -349,4 +351,28 @@ mod feature_name_tests {
         assert!(tab.accesskit_node().is_selected().unwrap_or(false), "the saved key must select the renamed tab");
         assert_eq!(h.state().ui.tab, saved, "display words must not replace the saved key");
     }
+}
+
+/// Slide fork: an arrow at the free end of the tab row folds the ribbon card away or brings it back
+/// (Grid's button), named for what it does next. ponytail: drawn over the row's end and left out
+/// while the tabs fill the row; Cmd+F1 still folds the ribbon then.
+fn fold_button<T>(ui: &mut Ui, output: &craft::menu::RibbonOutput<T>, collapsed: bool) {
+    let Some(row) = output.tabs else { return };
+    let tabs_end = output.controls.as_ref().map_or(row.min.x, |record| {
+        record
+            .elements
+            .iter()
+            .filter(|element| output.tab_ids.iter().any(|(_, id)| *id == element.node()))
+            .map(|element| element.rect.max.x)
+            .fold(row.min.x, f32::max)
+    });
+    let size = egui::vec2(28.0, 24.0);
+    let at = egui::Rect::from_min_size(egui::pos2(row.max.x - size.x - 4.0, row.center().y - size.y / 2.0), size);
+    if at.min.x <= tabs_end + 4.0 {
+        return;
+    }
+    let (icon, name) = if collapsed { (Icon::ChevronDown, tl!("Expand the Ribbon")) } else { (Icon::ChevronUp, tl!("Collapse the Ribbon")) };
+    ui.scope_builder(egui::UiBuilder::new().max_rect(at), |ui| {
+        IconButton::new(icon.id()).label(name).command(commands::CommandRef::new("view.collapseRibbon")).show(ui);
+    });
 }
