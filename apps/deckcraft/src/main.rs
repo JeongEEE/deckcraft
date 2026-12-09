@@ -30,7 +30,7 @@ mod platform_dir;
 mod process_identity;
 mod profile_root;
 
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, Mutex, OnceLock};
 
 use craft::automation::args::{ControlOptions, EnvNames, FlagNames, OptionsError, Source, USAGE_EXIT_CODE, control_port};
 use craft::automation::control::ControlChannel;
@@ -50,6 +50,7 @@ use craft::ui::shell::app::{AppSpec, native_options};
 use craft::ui::shell::embed;
 use craft::window::Prefix;
 use craft::window::policy::{Frame, TitleBarPref, decide_for};
+use craft::window::restore::{self, Store};
 use deckcraft_ui_egui::{Platform, SlideApp};
 
 const NAMES: LogNames = LogNames::new("deckcraft");
@@ -397,7 +398,8 @@ fn main() -> eframe::Result {
         Defaults::new([1440.0, 900.0], [900.0, 560.0]),
     )
     .shell_info(ShellInfo::default().backend(backend))
-    .frame(decision.clone());
+    .frame(decision.clone())
+    .placement(Arc::new(Mutex::new(window_store())));
     let mut options = native_options(&spec);
     options.viewport = options.viewport.with_drag_and_drop(true);
     if let Some(icon) = app_icon() {
@@ -700,5 +702,14 @@ mod refusal_dialog_tests {
         assert!(!refusal_dialog(BuildFlavor::NightlyV1, true, true), "macOS has no run loop yet: the modal would hang");
         assert!(!refusal_dialog(BuildFlavor::NightlyV1, false, false), "a headless session has no box");
         assert!(!refusal_dialog(BuildFlavor::Stable, true, false), "only a nightly refusal explains itself in a box");
+    }
+}
+
+/// Slide fork: where the main window was last, kept beside the settings (`window.json`) so the next
+/// start reopens it there. `AppSpec` defaults to an in-memory store, which forgets it on quit.
+fn window_store() -> Store {
+    match app_dirs::config_dir().filter(|_| std::env::var_os("DECKCRAFT_NO_PREFS").is_none()) {
+        Some(dir) => Store::at(&dir.join(restore::FILE_NAME)),
+        None => Store::in_memory(),
     }
 }
