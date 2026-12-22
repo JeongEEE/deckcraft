@@ -96,7 +96,7 @@ class WindowsInstall(unittest.TestCase):
 
     def test_start_menu_shortcut_name(self):
         names = [s.attrib["Name"] for s in wxs().iter(f"{WIX}Shortcut")]
-        self.assertEqual(names, ["Slide (JeongEEE)"])
+        self.assertEqual(names, ["Slide"])
 
     def test_file_types_are_open_with_candidates_only(self):
         # An <Extension> (also under a ProgId) writes `Software\\Classes\\.<ext>` default = the ProgId.

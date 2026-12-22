@@ -43,7 +43,7 @@ cargo xtask ci
 | Windows 설치 폴더 | `%LOCALAPPDATA%\Programs\JeongEEE\Slide` (모든 사용자: `Program Files\JeongEEE\Slide`) |
 | Windows 설정 / registry | `%APPDATA%\Slide` / `Software\JeongEEE\Slide` |
 | Windows ProgID | `JeongEEE.Slide.*` (PowerPoint의 `PowerPoint.Show.*`와 겹치지 않게) |
-| Windows 시작 메뉴 바로가기 | `Slide (JeongEEE)` |
+| Windows 시작 메뉴 바로가기 | `Slide` |
 | Windows UpgradeCode | `1254CE28-A4BC-4E31-BA0A-DC5D959DA341` |
 | Windows component GUID | 앱 `CCE82C65-C471-42C0-98B6-F67F5A92D6A3` |
 | 실행 파일 | `slide.exe`, `slide-cli.exe` / macOS `Slide.app`, `slide-cli` |
