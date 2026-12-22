@@ -115,13 +115,15 @@ fn restart_prompt(rt: &mut Runtime, ctx: &egui::Context, version: &str, response
         ui.add_space(12.0);
         egui::Frame::NONE.fill(t.selected).corner_radius(8).inner_margin(12).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(
-                RichText::new(crate::i18n::t(
-                    "Presentations with unsaved changes are asked about first,\nand the open files open again after the restart.",
-                ))
-                .small()
-                .color(t.text),
-            );
+            let note = if rt.others_open {
+                fmt(
+                    crate::i18n::t("Another {app} window is open, so the update can't start.\nSave and close the other windows, then try again."),
+                    &[("app", APP_NAME)],
+                )
+            } else {
+                crate::i18n::t("Presentations with unsaved changes are asked about first,\nand the open files open again after the restart.").into()
+            };
+            ui.label(RichText::new(note).small().color(t.text));
         });
         ui.add_space(20.0);
         ui.with_layout(egui::Layout::right_to_left(Align::Center), |ui| {
@@ -198,6 +200,8 @@ fn install_failed(rt: &mut Runtime, ctx: &egui::Context) {
 pub(super) fn show(rt: &mut Runtime, ctx: &egui::Context, prompt_allowed: bool) -> Response {
     install_failed(rt, ctx);
     let mut response = Response::default();
+    // Asked again on the next Restart to Update, however the prompt is reopened.
+    rt.others_open &= rt.visible;
     if !rt.visible || !prompt_allowed {
         if matches!(rt.phase, Phase::Checking | Phase::Downloading { .. } | Phase::Ready(_)) {
             corner(rt, ctx);

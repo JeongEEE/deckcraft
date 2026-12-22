@@ -337,6 +337,20 @@ fn the_ready_prompt_can_be_put_off_without_quitting_or_changing_the_presentation
 }
 
 #[test]
+fn another_open_slide_is_named_in_the_prompt_until_it_is_opened_again() {
+    let mut h = app();
+    ready(h.state_mut());
+    h.state_mut().updates_rt.others_open = true;
+    h.run_steps(3);
+    assert!(h.query_by_label_contains("Another Slide window is open").is_some());
+    h.get_by_label("Later").click();
+    h.run_steps(3);
+    h.get_by_label("Update ready").click();
+    h.run_steps(2);
+    assert!(h.query_by_label_contains("Another Slide window is open").is_none());
+}
+
+#[test]
 fn a_successful_install_shows_a_notice() {
     let mut h = app();
     outcome_notice(h.state_mut(), deckcraft_update::helper::Outcome { success: true, version: "0.19.2".into(), message: String::new() });

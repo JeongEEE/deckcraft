@@ -1,7 +1,7 @@
 //! Use MSI for registered copies; never unpack a portable ZIP over an MSI installation.
 use super::{
     helper, install,
-    target::{Target, is_own_msi_product, msi_folder_argument, msi_plain_path},
+    target::{Target, is_own_msi_product, lists_other_slide, msi_folder_argument, msi_plain_path},
 };
 use craft_update::msi_context::{self, MsiScope};
 use std::path::{Path, PathBuf};
@@ -132,6 +132,17 @@ pub(crate) fn install(package: &Path, target: &Target, version: &str, work: &Pat
     }
 }
 
+/// The helper refuses to install while any slide.exe is left, so ask before quitting this one.
+pub(crate) fn other_slide_running() -> bool {
+    let Some(tasklist) = std::env::var_os("SystemRoot").map(|root| PathBuf::from(root).join(r"System32\tasklist.exe")).filter(|p| p.is_absolute())
+    else {
+        return false;
+    };
+    let mut command = craft_update::process::command(tasklist);
+    command.args(["/FI", "IMAGENAME eq slide.exe", "/NH", "/FO", "CSV"]);
+    craft_update::process::run_command(command, "tasklist", Duration::from_secs(5)).is_ok_and(|out| lists_other_slide(&out, std::process::id()))
+}
+
 fn install_msi(package: &Path, machine: bool, folder: &Path, work: &Path) -> Result<(), String> {
     let program = std::env::var_os("SystemRoot")
         .map(PathBuf::from)
@@ -139,7 +150,8 @@ fn install_msi(package: &Path, machine: bool, folder: &Path, work: &Path) -> Res
         .ok_or("No Windows system directory.")?
         .join(r"System32\msiexec.exe");
     let command = msi_command(program, package, machine, folder, work)?;
-    craft_update::process::run_command(command, "Slide MSI update", Duration::from_secs(10 * 60))?;
+    craft_update::process::run_command(command, "Slide MSI update", Duration::from_secs(10 * 60))
+        .map_err(|e| format!("{e}\n{}", msi_plain_path(&work.join("msi-install.log")).unwrap_or_default()))?;
     Ok(())
 }
 

@@ -24,6 +24,15 @@ pub const APP: craft_update::app::App = craft_update::app::App {
     ..craft_update::app::App::new("slide", "Slide", "Presentations and slide design", manifest::REPOSITORY)
 };
 
+/// Whether another Slide process would make the update helper refuse to install. Only Windows
+/// starts one process per opened file.
+pub fn other_slide_running() -> bool {
+    #[cfg(windows)]
+    return windows::other_slide_running();
+    #[cfg(not(windows))]
+    false
+}
+
 /// Release builds pin this key in source. No environment variable may change an installed
 /// application's trust root. A missing or malformed key fails closed.
 pub fn public_key() -> Result<Vec<u8>, String> {

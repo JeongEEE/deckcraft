@@ -1791,6 +1791,7 @@ paragraph	At	값
 	Open the restart options	다시 시작 옵션 열기
 	Update ready to install	업데이트를 설치할 준비가 되었습니다
 	The new version is ready.\nRestart {app} now?	새 버전이 준비되었습니다.\n지금 {app} 앱을 다시 시작할까요?
+	Another {app} window is open, so the update can't start.\nSave and close the other windows, then try again.	다른 {app} 창이 열려 있어 업데이트할 수 없습니다.\n다른 창을 저장하고 모두 닫은 뒤 다시 시도하세요.
 	Presentations with unsaved changes are asked about first,\nand the open files open again after the restart.	저장하지 않은 프레젠테이션은 먼저 저장할지 묻고,\n열려 있던 파일은 다시 시작한 뒤 다시 열립니다.
 	Restart to Update	다시 시작하여 업데이트
 	Later	나중에

@@ -66,6 +66,8 @@ pub(crate) struct Runtime {
     install_failed: Option<String>,
     /// The restart prompt drew last frame: the slide takes no keys ([`SlideApp::update_prompt_open`]).
     pub(crate) modal: bool,
+    /// Restart to Update found another Slide open: the prompt says to close it.
+    others_open: bool,
     /// Restart to Update was chosen and the quit is under way.
     restart_requested: bool,
     /// The presentation shown when Restart to Update was chosen: it opens last, so it is shown
@@ -305,6 +307,11 @@ fn absolute(path: &str) -> Option<String> {
 
 fn request_restart(app: &mut SlideApp, ctx: &egui::Context) {
     if app.updates_rt.ready.is_none() {
+        return;
+    }
+    // Quitting now would end in a refused install and no Slide at all. The prompt stays and says why.
+    app.updates_rt.others_open = deckcraft_update::other_slide_running();
+    if app.updates_rt.others_open {
         return;
     }
     begin_restart(app, ctx);
