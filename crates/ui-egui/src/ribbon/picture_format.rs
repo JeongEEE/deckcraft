@@ -50,13 +50,13 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .popup(PopupKind::Menu)
             .show(ui);
         Menu::new(tl!("Corrections")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
-            for (at, (key, label)) in [("brightness", "Brightness"), ("contrast", "Contrast")].into_iter().enumerate() {
+            for (at, (key, label)) in [("brightness", "Brightness {n}%"), ("contrast", "Contrast {n}%")].into_iter().enumerate() {
                 if at > 0 {
                     Divider::horizontal().show(ui);
                 }
                 for value in [-0.4, -0.2, 0.0, 0.2, 0.4] {
                     if MenuItem::command(CommandRef::with_params("picture.adjust", json!({(key): value})))
-                        .label(format!("{label} {:+}%", (value * 100.0) as i32))
+                        .label(crate::i18n::fmt(tl!(label), &[("n", &format!("{:+}", (value * 100.0) as i32))]))
                         .show(ui)
                         .ran
                     {
@@ -111,11 +111,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .show(ui);
         Menu::new(tl!("Artistic Effects")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             for (effect, label) in std::iter::once(("none", "None")).chain(deckcraft_engine::cmd::artistic::EFFECTS.iter().copied()) {
-                if MenuItem::command(CommandRef::with_params("picture.artisticEffect", json!({"effect": effect})))
-                    .label(if effect == "none" { tl!(label) } else { label })
-                    .show(ui)
-                    .ran
-                {
+                if MenuItem::command(CommandRef::with_params("picture.artisticEffect", json!({"effect": effect}))).label(tl!(label)).show(ui).ran {
                     cx.request_close();
                 }
             }
@@ -157,7 +153,7 @@ pub(crate) fn picture_format(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let items: Vec<_> = styles
             .iter()
             .zip(&paints)
-            .map(|((id, label), paint)| GalleryItem { key: id.clone(), label: label.clone().into(), face: GalleryFace::Paint(paint) })
+            .map(|((id, label), paint)| GalleryItem { key: id.clone(), label: tl!(label).to_owned().into(), face: GalleryFace::Paint(paint) })
             .collect();
         let mut more_pick = None;
         let mut body = |ui: &mut Ui, cx: &mut BodyCx<'_>| {
@@ -241,7 +237,7 @@ pub(super) fn style_grid(
     let source = keyed(styles, |(id, _)| id.clone());
     let selection = Selection::new(current.cloned().into_iter().collect(), current.cloned(), current.cloned());
     let out = grid.select(SelectMode::Single).selection(Bind::given(selection)).caption(CaptionPlace::None).show_items(ui, &source, &mut |id, _| {
-        let label = styles.iter().find(|(key, _)| key == id).map(|(_, label)| label.clone()).unwrap_or_default();
+        let label = styles.iter().find(|(key, _)| key == id).map(|(_, label)| tl!(label).to_owned()).unwrap_or_default();
         let id = id.clone();
         let paint = &paint;
         Tile::new(label).thumb(aspect, move |cx, rect| paint(cx, rect, &id))

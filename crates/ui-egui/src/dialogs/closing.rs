@@ -87,12 +87,12 @@ pub(crate) fn pump(app: &mut SlideApp, ctx: &Context, host: &mut DialogHost) {
                     step = GuardStep::Discard(uid);
                     continue;
                 };
-                let mut prompt = UnsavedChangesDialog::new(closing.scope, doc.title())
+                let mut prompt = UnsavedChangesDialog::new(closing.scope, crate::i18n::doc_title(doc))
                     .document_wording(true)
                     .remaining(closing.guard.remaining())
                     .note(tl!("Your changes will be lost if you don't save them."));
                 if let Some(reason) = closing.reason.take() {
-                    prompt = prompt.reason(reason);
+                    prompt = prompt.reason(crate::i18n::t_dynamic(&reason).into_owned());
                 }
                 host.open(prompt);
                 closing.asked = true;

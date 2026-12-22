@@ -75,7 +75,7 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
                 .find(|s| s.id == a.shape)
                 .map(|s| s.name.clone())
                 .filter(|name| !name.is_empty())
-                .unwrap_or_else(|| format!("Shape {}", a.shape))
+                .unwrap_or_else(|| crate::i18n::fmt(tl!("Shape {n}"), &[("n", &a.shape.to_string())]))
         })
         .collect();
     // Click numbers count only OnClick; timing labels count every effect.
@@ -121,7 +121,7 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
         craft::ui::contract::ColumnSpec::new(REPEAT, Label::Empty, ColumnWidth::Controls(1.0)),
     ];
     let commits = RefCell::new(Vec::new());
-    let out = List::<usize>::new("Animations")
+    let out = List::<usize>::new(tl!("Animations"))
         .id_salt(("animations", uid, slide_index))
         .select(SelectMode::Single)
         .selection(Bind::given(Selection::new(selected.clone(), None, None)))
@@ -158,7 +158,10 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
                     .step(f64::from(animtimeline::SNAP_MS) / 1000.0)
                     .min_span(f64::from(animtimeline::MIN_DURATION_MS) / 1000.0)
                     .series(series)
-                    .readout(format!("Start: {:.2}s, End: {:.2}s", b.start, b.start + b.span))
+                    .readout(crate::i18n::fmt(
+                        tl!("Start: {start}s, End: {end}s"),
+                        &[("start", &format!("{:.2}", b.start)), ("end", &format!("{:.2}", b.start + b.span))],
+                    ))
                     .label(crate::i18n::fmt(tl!("Timing bar {n}"), &[("n", &(i + 1).to_string())]));
                 let commits = &commits;
                 row = row.cell_field(TIMING, slider, move |out| {
@@ -203,10 +206,10 @@ pub(super) fn animation(app: &mut SlideApp, ui: &mut Ui) {
     }
     if let Some(request) = out.menu.filter(|request| request.key < anims.len()) {
         let i = request.key;
-        Menu::context("Animation", &out.response).show(ui, |ui, _| {
+        Menu::context(tl!("Animation"), &out.response).show(ui, |ui, _| {
             for (label, start) in [("Start On Click", "onClick"), ("Start With Previous", "withPrevious"), ("Start After Previous", "afterPrevious")]
             {
-                if MenuItem::new(label).show(ui).ran {
+                if MenuItem::new(tl!(label)).show(ui).ran {
                     run(app, "animation.timing", json!({"index": i, "start": start}));
                 }
             }

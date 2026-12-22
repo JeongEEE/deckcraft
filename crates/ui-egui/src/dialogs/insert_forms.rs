@@ -238,7 +238,10 @@ pub(crate) mod smartart {
             vec![
                 Param::read_only_text("note", "", tl!("Pick a graphic; type one item per line.")).full_width(),
                 kind,
-                Param::new("text", tl!("Diagram items"), ParamKind::text("Plan\nBuild\nLaunch")).multiline(5).hint(tl!("Diagram items")).full_width(),
+                Param::new("text", tl!("Diagram items"), ParamKind::text(tl!("Plan\nBuild\nLaunch")))
+                    .multiline(5)
+                    .hint(tl!("Diagram items"))
+                    .full_width(),
             ],
             "Insert",
         )

@@ -384,14 +384,17 @@ fn run_tool(ui: &mut Ui, show: &mut Show, p: &PagePass<'_>, out: &mut Out, pass:
 }
 
 fn publish(bcx: &mut BodyCx<'_>, show: &Show) {
-    for (command, checked) in [
-        (ShowCommands::Pen, show.pen),
-        (ShowCommands::Laser, show.laser),
-        (ShowCommands::Black, show.blank == Some(Blank::Black)),
-        (ShowCommands::White, show.blank == Some(Blank::White)),
-        (ShowCommands::Grid, show.grid),
+    for (command, checked, title) in [
+        (ShowCommands::Pen, show.pen, "Pen"),
+        (ShowCommands::Laser, show.laser, "Laser"),
+        (ShowCommands::Black, show.blank == Some(Blank::Black), "Black screen"),
+        (ShowCommands::White, show.blank == Some(Blank::White), "White screen"),
+        (ShowCommands::Grid, show.grid, "All slides"),
     ] {
-        bcx.publish(command, CommandState::new().checked(checked));
+        bcx.publish(command, CommandState::new().checked(checked).title(tl!(title)));
+    }
+    for (command, title) in [(ShowCommands::Previous, "Previous"), (ShowCommands::Next, "Next"), (ShowCommands::End, "End show")] {
+        bcx.publish(command, CommandState::new().title(tl!(title)));
     }
     let title = bcx.env.resolve(&Word::plain(show.zoom_label()).into());
     bcx.publish(ShowCommands::Zoom, CommandState::new().checked(show.zoom_arm || show.zoomed).title(title.as_str()));

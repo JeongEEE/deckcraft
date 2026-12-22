@@ -6,6 +6,7 @@ use craft::ui::contract::{Bind, Gap, Props as _, Show as _, ShowContainer as _, 
 use craft::ui::controls::disclosure::DisclosureGlyph;
 use craft::ui::layout_components::Stack;
 use craft::ui::menu::{Menu, MenuItem};
+use craft::ui::runtime::access::PopupKind;
 use craft::ui::runtime::commands::CommandRef;
 
 /// Opens the selected media clip's playback and options groups.
@@ -55,11 +56,12 @@ pub(crate) fn playback(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .icon(Icon::Volume.id())
             .arrangement(Arrangement::Stacked)
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .enabled(m.is_some())
             .show(ui);
         Menu::new(tl!("Volume")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             for (label, volume) in [("Low", 0.25), ("Medium", 0.5), ("High", 1.0), ("Mute", 0.0)] {
-                if MenuItem::command(CommandRef::with_params("media.options", json!({"volume": volume}))).label(label).show(ui).ran {
+                if MenuItem::command(CommandRef::with_params("media.options", json!({"volume": volume}))).label(tl!(label)).show(ui).ran {
                     cx.request_close();
                 }
             }

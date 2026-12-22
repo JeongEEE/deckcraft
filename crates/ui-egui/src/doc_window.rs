@@ -78,8 +78,12 @@ fn shift(slide: usize, delta: i64, n: usize) -> usize {
 /// Draw the extra window, or drop it when its presentation has been closed.
 pub fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
     let Some(uid) = app.doc_window.as_ref().map(|w| w.uid) else { return };
-    let found =
-        app.session.documents().iter().find(|d| d.uid == uid).map(|d| (d.doc.slides.len(), window_title(&d.title()), d.revision, d.doc.clone()));
+    let found = app
+        .session
+        .documents()
+        .iter()
+        .find(|d| d.uid == uid)
+        .map(|d| (d.doc.slides.len(), window_title(&crate::i18n::doc_title(d)), d.revision, d.doc.clone()));
     let Some((n, title, revision, doc)) = found else {
         app.doc_window = None;
         return;
@@ -106,7 +110,7 @@ pub fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                 .fill()
                 .surface(SurfaceKind::Canvas)
                 .header(|ui, _| {
-                    Bar::new("Document navigation", BarKind::Tool)
+                    Bar::new(tl!("Document navigation"), BarKind::Tool)
                         .trailing(|ui, _| {
                             if Button::new(tl!("Previous")).variant(Variant::GHOST).enabled(slide > 0).show(ui).clicked() {
                                 delta = Some(-1);
@@ -117,14 +121,16 @@ pub fn show(app: &mut SlideApp, ui: &mut egui::Ui) {
                         })
                         .show(ui, |ui, _| {
                             Text::new(title.clone()).role(TypeRole::BodyStrong).show(ui);
-                            Text::new(format!("Slide {} of {n}", slide + 1)).shade(Shade::Muted).show(ui);
+                            Text::new(crate::i18n::fmt(tl!("Slide {n} of {N}"), &[("n", &(slide + 1).to_string()), ("N", &n.to_string())]))
+                                .shade(Shade::Muted)
+                                .show(ui);
                         });
                 })
                 .show(ui, |ui, _| {
                     Stack::new().fill().pad(Pad::Roomy).show(ui, |ui, _| {
                         let (w, h) = pixel_size(&doc, ui.available_width() * ui.ctx().pixels_per_point());
                         let key = (uid, revision, slide, w, h, grayscale);
-                        Picture::new("Slide preview", uid, &|| slide_image(&doc, key))
+                        Picture::new(tl!("Slide preview"), uid, &|| slide_image(&doc, key))
                             .revision(Revision::of(&key))
                             .aspect(ThumbAspect::from_ratio((doc.slide_size.width / doc.slide_size.height) as f32))
                             .extent(PictureSize::FitCentred)

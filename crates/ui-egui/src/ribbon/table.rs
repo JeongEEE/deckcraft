@@ -67,13 +67,16 @@ pub(crate) fn table_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let items: Vec<_> = quick
             .iter()
             .zip(&paints)
-            .map(|((id, label), paint)| GalleryItem { key: id.clone(), label: label.clone().into(), face: GalleryFace::Paint(paint) })
+            .map(|((id, label), paint)| GalleryItem { key: id.clone(), label: tl!(label).to_owned().into(), face: GalleryFace::Paint(paint) })
             .collect();
         let mut more_pick = None;
         let mut body = |ui: &mut egui::Ui, cx: &mut BodyCx<'_>| {
             // Every style as a grid of swatches the size of the ribbon's, six to a row.
-            let grid =
-                TileGrid::new("Table Styles").card_columns(6).column_rule(ColumnRule::Exactly(6)).thumb_size(ThumbSize::Large).natural_height(true);
+            let grid = TileGrid::new(tl!("Table Styles"))
+                .card_columns(6)
+                .column_rule(ColumnRule::Exactly(6))
+                .thumb_size(ThumbSize::Large)
+                .natural_height(true);
             if let Some(style) =
                 style_grid(ui, grid, &styles, Some(&current), ThumbAspect::new(48, 36), |cx, rect, id| paint_table_style(cx, rect, id, &sc))
             {
@@ -81,7 +84,7 @@ pub(crate) fn table_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 cx.request_close();
             }
         };
-        let out = Gallery::<String>::new("Table Styles", &items, Some(&current))
+        let out = Gallery::<String>::new(tl!("Table Styles"), &items, Some(&current))
             .tiles(8, 4)
             .aspect(ThumbAspect::new(48, 40))
             .more(GalleryMore::Body(&mut body))
@@ -148,27 +151,27 @@ pub(crate) fn table_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 }
             }
             Divider::horizontal().show(ui);
-            Menu::submenu_row(ui, "Pen Weight", |ui, _| {
+            Menu::submenu_row(ui, tl!("Pen Weight"), |ui, _| {
                 let entries: Vec<_> = [0.25, 0.5, 0.75, 1.0, 1.5, 2.25, 3.0, 4.5, 6.0]
                     .into_iter()
                     .map(|width| Entry::new(width, format!("{width} pt")).checked(pen.get("width").and_then(Value::as_f64) == Some(width)))
                     .collect();
-                if let Some(width) = Menu::inline("Pen Weight").values().pick(ui, &entries).picked {
+                if let Some(width) = Menu::inline(tl!("Pen Weight")).values().pick(ui, &entries).picked {
                     app.table_pen["width"] = json!(width);
                 }
             });
-            Menu::submenu_row(ui, "Pen Style", |ui, _| {
+            Menu::submenu_row(ui, tl!("Pen Style"), |ui, _| {
                 let entries: Vec<_> = [("Solid", "solid"), ("Dash", "dash"), ("Dot", "sysDot"), ("Dash Dot", "dashDot"), ("Long Dash", "lgDash")]
                     .into_iter()
                     .map(|(label, dash)| {
-                        Entry::new(dash.to_owned(), label).checked(pen.get("dash").and_then(Value::as_str).unwrap_or("solid") == dash)
+                        Entry::new(dash.to_owned(), tl!(label)).checked(pen.get("dash").and_then(Value::as_str).unwrap_or("solid") == dash)
                     })
                     .collect();
-                if let Some(dash) = Menu::inline("Pen Style").values().pick(ui, &entries).picked {
+                if let Some(dash) = Menu::inline(tl!("Pen Style")).values().pick(ui, &entries).picked {
                     app.table_pen["dash"] = json!(dash);
                 }
             });
-            Menu::submenu_row(ui, "Pen Color", |ui, cx| {
+            Menu::submenu_row(ui, tl!("Pen Color"), |ui, cx| {
                 if let Some(Some(color)) = color_menu(app, ui, cx, pen_key, None) {
                     app.table_pen["color"] = cref_param(&color);
                 }
@@ -288,17 +291,21 @@ pub(crate) fn table_layout(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 }
             });
             Row::new().show(ui, |ui, _| {
-                for (label, anchor, position) in [("Top", "top", "top"), ("Center", "middle", "center"), ("Bottom", "bottom", "bottom")] {
+                for (label, anchor, tip) in [
+                    ("Top", "top", "Align text to the top of the cell"),
+                    ("Center", "middle", "Align text to the center of the cell"),
+                    ("Bottom", "bottom", "Align text to the bottom of the cell"),
+                ] {
                     Button::command(CommandRef::with_params("table.cellAlign", json!({"anchor": anchor})))
-                        .label(label)
-                        .tooltip(format!("Align text to the {position} of the cell"))
+                        .label(tl!(label))
+                        .tooltip(tl!(tip))
                         .show(ui);
                 }
                 let opener =
                     Button::new(crate::i18n::t("Cell Margins")).trailing_icon(DisclosureGlyph::menu_button()).popup(PopupKind::Menu).show(ui);
-                Menu::new("Cell Margins").opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
+                Menu::new(tl!("Cell Margins")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
                     for (label, preset) in [("Normal", "normal"), ("None", "none"), ("Narrow", "narrow"), ("Wide", "wide")] {
-                        if MenuItem::command(CommandRef::with_params("table.cellMargins", json!({"preset": preset}))).label(label).show(ui).ran {
+                        if MenuItem::command(CommandRef::with_params("table.cellMargins", json!({"preset": preset}))).label(tl!(label)).show(ui).ran {
                             cx.request_close();
                         }
                     }

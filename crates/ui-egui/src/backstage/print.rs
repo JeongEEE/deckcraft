@@ -353,7 +353,11 @@ pub(super) fn export(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: 
                     .filter(|(id, _)| id.starts_with('h'))
                     .map(|(id, _)| {
                         let per = per_page(id);
-                        let label = if per == 1 { "1 slide per page".to_string() } else { format!("{per} slides per page") };
+                        let label = if per == 1 {
+                            tl!("1 slide per page").to_owned()
+                        } else {
+                            crate::i18n::fmt(tl!("{n} slides per page"), &[("n", &per.to_string())])
+                        };
                         Entry::new(per as u8, label)
                     })
                     .collect();

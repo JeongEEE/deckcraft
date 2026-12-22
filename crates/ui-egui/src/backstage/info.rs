@@ -66,9 +66,9 @@ pub(super) fn info(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &m
         return;
     };
     let path = v.get("path").and_then(Value::as_str).map(str::to_string);
-    let title = v.get("title").and_then(Value::as_str).unwrap_or("");
+    let title = app.session.active().map(crate::i18n::doc_title).unwrap_or_default();
     let dirty = v.get("dirty").and_then(Value::as_bool).unwrap_or(false);
-    Text::new(title.to_string()).role(TypeRole::Display).tone(Tone::Accent).show(ui);
+    Text::new(title).role(TypeRole::Display).tone(Tone::Accent).show(ui);
     Text::new(path.as_deref().unwrap_or(tl!("Not saved yet")).to_string()).shade(Shade::Muted).show(ui);
     if let Some(path) = &path {
         Row::new().wrap(true).show(ui, |ui, _| {
@@ -170,7 +170,7 @@ pub(super) fn commit_props(app: &mut SlideApp, bs: &Backstage) {
 /// `1234567` → `1.2 MB`.
 pub fn format_bytes(b: u64) -> String {
     match b {
-        0..1024 => format!("{b} bytes"),
+        0..1024 => crate::i18n::fmt(tl!("{n} bytes"), &[("n", &b.to_string())]),
         1024..1_048_576 => format!("{:.1} KB", b as f64 / 1024.0),
         _ => format!("{:.1} MB", b as f64 / 1_048_576.0),
     }
@@ -178,7 +178,7 @@ pub fn format_bytes(b: u64) -> String {
 
 /// The chosen file type enters the file coordinator with this File view's completion intent.
 pub(super) fn save_as(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs: &mut Backstage, out: &mut Outcome) {
-    let (title, path) = app.session.active().map(|doc| (doc.title(), doc.path.clone())).unwrap_or_default();
+    let (title, path) = app.session.active().map(|doc| (crate::i18n::doc_title(doc), doc.path.clone())).unwrap_or_default();
     Text::new(title).role(TypeRole::Heading).show(ui);
     Text::new(path.as_deref().unwrap_or(tl!("Not saved yet")).to_string()).shade(Shade::Muted).show(ui);
     let entries: Vec<_> = SAVE_TYPES.iter().map(|(id, label, _)| Entry::new(*id, tl!(*label))).collect();
@@ -194,7 +194,7 @@ pub(super) fn save_as(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>, bs:
     } else {
         "Choose where to save"
     };
-    if Button::new(crate::i18n::t(if download { "Download" } else { "Save" })).variant(Variant::PRIMARY).tooltip(hint).show(ui).clicked() {
+    if Button::new(crate::i18n::t(if download { "Download" } else { "Save" })).variant(Variant::PRIMARY).tooltip(tl!(hint)).show(ui).clicked() {
         let format = bs.file_type;
         let result = if matches!(format, "pptx" | "deckcraft") {
             app.backstage_save_as(format, bs.instance.clone())

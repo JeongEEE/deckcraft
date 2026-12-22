@@ -14,7 +14,7 @@ fn font_row(key: &'static str, label: &'static str, rows: Arc<Vec<HostFontRow>>)
     Param::custom(key, crate::i18n::t(label), move |ui, fields, custom| {
         let mut family = fields.text(key).unwrap_or_default().to_owned();
         let groups = [HostFontGroup::new(None, rows.as_slice())];
-        let output = FontPicker::new(label, Bind::bound(&mut family), crate::ribbon::fonts::catalog()).host(&groups).show(ui);
+        let output = FontPicker::new(tl!(label), Bind::bound(&mut family), crate::ribbon::fonts::catalog()).host(&groups).show(ui);
         if let Some(picked) = output.host_picked {
             family = picked;
         }
@@ -31,7 +31,7 @@ fn font_row(key: &'static str, label: &'static str, rows: Arc<Vec<HostFontRow>>)
 pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> HostedParamDialog {
     let major = params["major"].as_str().unwrap_or("Inter");
     let mut fields = DialogFields::new();
-    fields.set("schemeName", params["name"].as_str().unwrap_or("Custom"));
+    fields.set("schemeName", params["name"].as_str().unwrap_or(tl!("Custom")));
     fields.set("major", major);
     fields.set("minor", params["minor"].as_str().unwrap_or(major));
     let mut seen = std::collections::HashSet::new();
@@ -50,7 +50,7 @@ pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> Host
             vec![
                 font_row("major", "Heading font", Arc::clone(&rows)),
                 font_row("minor", "Body font", Arc::clone(&rows)),
-                Param::new("schemeName", tl!("Name"), ParamKind::text("Custom")),
+                Param::new("schemeName", tl!("Name"), ParamKind::text(tl!("Custom"))),
             ],
         )
         .layout(ParamLayout::Document)

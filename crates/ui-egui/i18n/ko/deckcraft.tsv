@@ -2772,3 +2772,852 @@ link	Slide	슬라이드
 	(dictionary)	(사전)
 	Select text or a shape to apply a language to selected text.	선택한 텍스트에 언어를 적용하려면 텍스트나 도형을 선택하세요.
 	Dictionary: {dictionary}	사전: {dictionary}
+
+# craft-ui's own words (the questions on closing and quitting, find, fonts, colours, lists, shortcuts …),
+# which the framework looks up itself. `@id` rows keep a template out of t_dynamic's sentence matching.
+	Just now	방금
+	Yesterday	어제
+	Ribbon menu	리본 메뉴
+	Sync with System	시스템과 동기화
+	Next Mode	다음 모드
+@id	help.helpCenter	{app} 도움말
+	System Info…	시스템 정보…
+	Main menu	기본 메뉴
+	Update available	업데이트 있음
+@id	updateDialog.availableWithFixes	최신 기능과 버그 수정이 담긴 {app} {version}을(를) 사용할 수 있습니다.
+	Update and Restart	업데이트하고 다시 시작
+	Save and Update	저장하고 업데이트
+	Saving your work…	작업을 저장하는 중…
+	What's New	새로운 기능
+	All releases are listed at	모든 릴리스 목록:
+@id	updateDialog.byDeveloper	만든 사람: {developer}
+	Installing…	설치하는 중…
+	Check for Updates	업데이트 확인
+	Checking for updates…	업데이트를 확인하는 중…
+@id	updateDialog.upToDate	{app} {running}은(는) 최신 버전입니다.
+	The update check failed.	업데이트를 확인하지 못했습니다.
+	GitHub's request limit was reached. Try again later.	GitHub 요청 한도에 도달했습니다. 나중에 다시 시도하세요.
+	Check Again	다시 검사
+	Check Now	지금 확인
+	Updates have not been checked yet.	아직 업데이트를 확인하지 않았습니다.
+	Cannot auto-update this installation type. Please download manually.	이 설치 방식은 자동으로 업데이트할 수 없습니다. 직접 다운로드하세요.
+	Release Notes	릴리스 정보
+@id	updateDialog.readyAfterExit	업데이트가 준비되었습니다. {app}을(를) 닫으면 설치됩니다.
+@id	updateDialog.readyInstalled	업데이트를 설치했습니다. {app}을(를) 닫으면 마무리하고 자동으로 다시 시작합니다.
+@id	updateDialog.managed	{app} {running}은(는) 실행 프로그램에서 고른 버전을 따르므로 스스로 업데이트하지 않습니다.
+@id	updateDialog.off	{app}에서 업데이트 확인이 꺼져 있습니다.
+@id	updateDialog.updated	{app}이(가) {version}(으)로 업데이트되었습니다.
+@id	updateDialog.installFailed	업데이트를 설치하지 못했습니다: {reason}
+@id	swatches.swatchN	색 견본 {n}
+	Sample Size:	표본 크기:
+	Point Sample	한 픽셀
+@id	eyedropper.average	{n}×{n} 평균
+	Sample:	표본:
+	Select Custom Color…	사용자 지정 색 선택…
+	More Colors…	다른 색…
+@id	themeColorMenu.themeTable	{label} 테마 색
+@id	themeColorMenu.standardTable	{label} 표준 색
+	Color Picker (Foreground Color)	색 선택(전경색)
+	Color Picker (Background Color)	색 선택(배경색)
+	Out of gamut for printing: click for the nearest printable color	인쇄할 수 없는 색입니다. 클릭하면 인쇄할 수 있는 가장 가까운 색으로 바뀝니다
+	Not a web color: click for the nearest web color	웹 색이 아닙니다. 클릭하면 가장 가까운 웹 색으로 바뀝니다
+	Color Models	색 모델
+	Swatch library	색 견본 라이브러리
+	Standard colors	표준 색
+	Shades of gray	회색 음영
+	Saturation and brightness	채도와 명도
+@id	paint.patternNamed	무늬: {name}
+@id	paint.pictureNamed	그림: {name}
+	Edit color	색 편집
+	Invalid color	잘못된 색
+	Color styles	색 스타일
+@id	paintList.remove	{name} 제거
+	Color Picker…	색 선택기…
+	Recently Used Colors	최근에 사용한 색
+	Hue Cube	색상 큐브
+	Brightness Cube	명도 큐브
+	Color Wheel	색상환
+	Grayscale Slider	회색조 슬라이더
+	RGB Sliders	RGB 슬라이더
+	HSB Sliders	HSB 슬라이더
+	CMYK Sliders	CMYK 슬라이더
+	Lab Sliders	Lab 슬라이더
+	Web Color Sliders	웹 색 슬라이더
+	RGB Spectrum	RGB 스펙트럼
+	CMYK Spectrum	CMYK 스펙트럼
+	Grayscale Ramp	회색조 띠
+	Current Colors	현재 색
+	Color Ramp	색상 띠
+	Hex color	16진수 색
+	Swap fill and stroke	채우기와 선 바꾸기
+	Default fill and stroke	기본 채우기와 선
+@id	colorDisc.marker	색 {n}
+@id	colorDisc.value	색상 {hue}도, 채도 {saturation}%
+@id	colorDisc.valueBrightness	색상 {hue}도, 명도 {brightness}%
+@id	ribbon.launcher	{title} 설정
+@plural	{n} font used in this document is not installed.|{n} fonts used in this document are not installed.	이 문서에 쓰인 글꼴 {n}개가 설치되어 있지 않습니다.
+	Missing Fonts	없는 글꼴
+	Replace With	바꿀 글꼴
+	Default font	기본 글꼴
+	Don't Replace	바꾸지 않음
+	Document Fonts	문서 글꼴
+	Installed	설치됨
+@id	missingFonts.warning	‘{family}’ 글꼴이 설치되어 있지 않아 텍스트가 대체 글꼴로 표시될 수 있습니다
+@id	missingFonts.shownAs	이 컴퓨터에 {family} 글꼴이 없어 {face} 글꼴로 표시합니다. 줄 바꿈과 페이지 수가 문서를 만든 곳과 다를 수 있습니다.
+	If you have the font file, add it with Add Font… at the end of this list.	글꼴 파일이 있으면 이 목록 끝의 ‘글꼴 추가…’로 추가하세요.
+	Search fonts	글꼴 검색
+	Recently Used Fonts	최근에 사용한 글꼴
+	All Fonts	모든 글꼴
+	Show favorite fonts	즐겨찾는 글꼴 표시
+	Show similar fonts	비슷한 글꼴 표시
+	Show variable fonts	가변 글꼴 표시
+	Filter by class	분류로 필터링
+	All Classes	모든 분류
+	Sample	예시
+@id	fontPicker.previewOf	글꼴 미리 보기: {family}
+	No fonts match	일치하는 글꼴이 없습니다
+@id	fontPicker.favorite	{row} 즐겨찾기
+	Hide Font Classes	글꼴 분류 숨기기
+	Show Font Classes	글꼴 분류 표시
+	No similar fonts: the current font doesn't say what it looks like.	비슷한 글꼴이 없습니다. 현재 글꼴에 모양 정보가 없습니다.
+	No favorite fonts yet: click the star beside a font to add it.	즐겨찾는 글꼴이 없습니다. 글꼴 옆의 별을 클릭해 추가하세요.
+	No fonts match these filters.	이 필터와 일치하는 글꼴이 없습니다.
+	Serif	세리프
+	Slab Serif	슬래브 세리프
+	Sans Serif	산세리프
+	Script	문자
+@id	fontPicker.classScript	필기체
+	Monospace	고정폭
+	Handwritten	손글씨
+	Blackletter	블랙레터
+	Decorative	장식
+	Show styles	스타일 표시
+	Hide styles	스타일 숨기기
+	Variable	가변
+	Not installed	설치되지 않음
+	All Scripts	모든 문자
+	Latin	라틴 문자
+	East Asian	동아시아 문자
+	Thai	태국어
+	Devanagari	데바나가리 문자
+	Bengali	벵골어
+	Gurmukhi	구르무키 문자
+	Gujarati	구자라트어
+	Odia	오리야어
+	Tamil	타밀어
+	Telugu	텔루구어
+	Kannada	칸나다어
+	Malayalam	말라얄람어
+	Any Kind	모든 종류
+	Font Technology	글꼴 기술
+	Font Preview Size	글꼴 미리 보기 크기
+	Sample Text	예시 텍스트
+	Clear Similar Fonts	비슷한 글꼴 지우기
+@id	fontPicker.showSimilar	{row}와(과) 비슷한 글꼴 표시
+	Loading fonts…	글꼴 불러오는 중…
+@plural	{n} glyph|{n} glyphs	글리프 {n}개
+	Recently Used	최근에 사용
+	Edit text to insert glyphs	글리프를 넣으려면 텍스트를 편집하세요
+@id	glyphs.selectedGlyph	U+{code}  글리프 {gid}  ·  {count}
+@id	glyphs.unencoded	글리프 {gid}  ·  {count}
+@id	glyphs.glyphCell	{name}, 글리프 {gid}
+	Alternates for Selection	선택한 글자의 대체 글리프
+	Numbers	숫자
+	Math Symbols	수학 기호
+	Cyrillic	키릴 문자
+	Letterlike Symbols	글자꼴 기호
+	Superscripts and Subscripts	위 첨자 및 아래 첨자
+	Ornaments	장식
+	Preview unavailable	미리 보기를 사용할 수 없음
+@plural	{n} page|{n} pages	{n}페이지
+	Thumbnail size	축소판 크기
+@id	pageThumbnails.page	{label}페이지
+	Has animations	애니메이션 있음
+	Pasteboard	페이지 바깥 영역
+	Scroll bars	스크롤 막대
+	Change view	보기 바꾸기
+	Page text	페이지 텍스트
+@id	pageView.pageOf	{page}/{count}페이지
+	Loop	반복
+	Transport	재생 컨트롤
+	Media controls	미디어 컨트롤
+	Document Tabs	문서 탭
+	Move bar	막대 이동
+	Files you open show here.	연 파일이 여기에 표시됩니다.
+	Last Opened	마지막으로 연 날짜
+	Created	만든 날짜
+	Pinned Folders	고정한 폴더
+	Pin the folders you open often.	자주 여는 폴더를 고정하세요.
+	Looking for files…	파일을 찾는 중…
+	Folder unavailable	폴더를 사용할 수 없음
+	No files	파일 없음
+	Show more	더 보기
+	Show less	간략히 보기
+@id	startScreen.newestOf	전체 {total}개 중 최근 {shown}개
+	Unpin	고정 해제
+@id	startScreen.unpinFolder	{name} 고정 해제
+	Pin Folder…	폴더 고정…
+	Recent file	최근 파일
+	Pinned folder	고정한 폴더
+	Title Bar	제목 표시줄
+@id	tab.close	{tab} 닫기
+@id	tab.modified	{tab}, 수정됨
+	More tabs	탭 더 보기
+@id	splitButton.options	{label} 옵션
+@plural	{n} star|{n} stars	별 {n}개
+	Unrated	등급 없음
+	Mixed	혼합
+	Empty	비어 있음
+@id	notice.more	…외 {n}개
+	The app	앱
+	Preferences saved	환경 설정을 저장했습니다.
+	Preferences can't be saved	환경 설정을 저장할 수 없습니다.
+	Some preferences were reset	일부 환경 설정이 초기화됨
+@id	settingsNotices.saveFailed	환경 설정을 저장하지 못했습니다: {error}. 다시 시도하는 중…
+@id	settingsNotices.cantSaveBody	{app}이(가) 계속 다시 시도합니다. 저장에 성공하기 전에 닫으면 바꾼 환경 설정이 사라집니다.
+@id	settingsNotices.resetBody	환경 설정 파일에서 {paths} 값을 {app}이(가) 읽을 수 없습니다. 이 설정은 기본값으로 돌아갔고 나머지는 불러왔습니다.
+@id	settingsNotices.movedAside	환경 설정을 초기화했습니다. 읽을 수 없는 파일은 {path}에 남겨 두었습니다.
+@id	settingsNotices.readOnly	환경 설정이 저장되지 않습니다: {reason}
+	Toolbar	도구 모음
+	Align and distribute	정렬 및 분포
+	Show the whole path	전체 경로 표시
+	Fixed Ratio	고정 비율
+	Fixed Size	고정 크기
+	Swaps height and width	높이와 너비 바꾸기
+	Reset Columns	열 초기화
+	Filter fields	필드 필터
+	No metadata found	메타데이터 없음
+	No fields match	일치하는 필드 없음
+@id	rangeSlider.end	{name} 끝
+@id	thumbRow.low	{name} 낮은 값
+@id	thumbRow.high	{name} 높은 값
+@id	rangeSlider.range	{from}~{to}
+	Stop following	따라가기 중지
+	Delete thread	대화 삭제
+	Copy link	링크 복사
+	Mark as unread	읽지 않음으로 표시
+	Add reaction	반응 추가
+@id	thread.pin	{author}의 댓글
+@id	thread.pinText	{author}의 댓글: {words}
+@id	thread.cluster	댓글 {n}개
+@plural	{n} reply|{n} replies	답글 {n}개
+@id	comments.title	댓글 {n}
+	Search comments	댓글 검색
+@id	comments.sortBy	정렬 기준: {sort}
+	Add a reply	답글 추가
+	Set status	상태 설정
+	Resolved	해결됨
+	Copy text	텍스트 복사
+	Mark with checkmark	확인 표시 하기
+	Remove checkmark	확인 표시 지우기
+	Marked	표시됨
+	Unknown author	알 수 없는 작성자
+@id	comments.page	{label}페이지
+@id	comments.slide	슬라이드 {label}
+	No color	색 없음
+	No comments match.	일치하는 댓글이 없습니다.
+	Filter comments	댓글 필터
+	Checkmark	확인 표시
+	Checked	선택됨
+	Unchecked	선택 안 됨
+	Show all	모두 표시
+	Collapse all pages	모든 페이지 접기
+	Expand all pages	모든 페이지 펼치기
+	Accepted	수락됨
+	Rejected	거부됨
+	Cancelled	취소됨
+	Completed	완료됨
+	Pick an annotation tool, or type above.	주석 도구를 고르거나 위에 입력하세요.
+	Sort by	정렬 기준
+	Resize Column	열 너비 조정
+	Resize Row	행 높이 조정
+	Move Cells	셀 이동
+@id	cellGrid.columnHeader	{name}열
+@id	cellGrid.rowHeader	{n}행
+	Bar Tab	줄 탭
+	First Line Indent	첫 줄 들여쓰기
+	Hanging Indent	내어쓰기
+	Left Indent	왼쪽 들여쓰기
+	Right Indent	오른쪽 들여쓰기
+@id	textRuler.stop	{kind}, 위치 {position}
+@id	textRuler.tabSelector	탭 선택: {kind}
+	Table Column Width	표 열 너비
+	Edit Hyperlink	하이퍼링크 편집
+	Text to display:	표시할 텍스트:
+	E-mail address:	전자 메일 주소:
+	Subject:	제목:
+	Select a place in this document:	이 문서에서 위치 선택:
+	Top of the Document	문서 맨 위
+	Remove Link	링크 제거
+	Tab stop position:	탭 위치:
+	Leader	채움선
+	Tab stops to be cleared:	지울 탭:
+	Repeated Word:	반복된 단어:
+	Check All Layers	모든 레이어 검사
+	Text orientation	텍스트 방향
+	Strong	강함
+	Horizontal type	가로 텍스트
+	Vertical type	세로 텍스트
+	Find text	텍스트 찾기
+@id	find.searching	찾는 중… {s}/{p}
+	No matches	일치 항목 없음
+@id	find.count	{c}/{n}{more}
+	Find options	찾기 옵션
+	Whole words only	단어 단위로만
+	Case-sensitive	대/소문자 구분
+	Close (Esc)	닫기(Esc)
+	Show replace	바꾸기 표시
+	Go To	이동
+	Whole words	단어 단위로
+	Use wildcards	와일드카드 사용
+	Search Options	검색 옵션
+	Match prefix	앞부분 일치
+	Match suffix	뒷부분 일치
+	Ignore punctuation characters	문장 부호 무시
+	Ignore white-space characters	공백 문자 무시
+	Regular expressions	정규식
+	Replace & Find	바꾸고 찾기
+@id	find.replaced	모두 마쳤습니다. {n}개를 바꿨습니다.
+	Go to what:	이동할 대상:
+	Highlight All	모두 강조
+	Clear Highlighting	강조 지우기
+	Paragraph Mark	단락 기호
+	Tab Character	탭 문자
+	Any Character	모든 문자
+	Any Digit	모든 숫자
+	Any Letter	모든 글자
+	Caret Character	캐럿 문자
+	Section Character	구역 기호
+	Paragraph Character	단락 문자
+	Nonbreaking Hyphen	줄 바꿈하지 않는 하이픈
+	Optional Hyphen	선택적 하이픈
+	White Space	공백
+	Section Break	구역 나누기
+	Manual Line Break	수동 줄 바꿈
+	Find What Text	찾은 텍스트
+	Clipboard Contents	클립보드 내용
+	Column Break	단 나누기
+	Endnote Mark	미주 표시
+	Footnote Mark	각주 표시
+	Manual Page Break	수동 페이지 나누기
+	Beginning of Word	단어의 시작
+	End of Word	단어의 끝
+	Character in Range	범위 안의 문자
+	Not	제외
+	Num Occurrences	반복 횟수
+	Previous 1 or More	앞 문자 1회 이상
+	Any Single Character	임의의 문자 하나
+	Any Number of Characters	임의의 문자 여러 개
+	Find What Expression	찾은 식
+@id	find.errorTooLong	찾을 내용이 {max}자를 넘습니다
+	An opening brace needs a closing brace	여는 중괄호에는 닫는 중괄호가 필요합니다
+	An opening bracket needs a closing bracket	여는 대괄호에는 닫는 대괄호가 필요합니다
+	Back-references (\\1) work in Replace with, not in Find what	역참조(\\1)는 찾을 내용이 아니라 바꿀 내용에서만 쓸 수 있습니다
+@id	find.wildcardBadCount	{count}은(는) 올바른 반복 횟수가 아닙니다
+@id	find.wildcardCountTooLarge	반복 횟수는 {max}까지입니다
+	[ ] needs at least one character	[ ] 안에 문자가 하나 이상 있어야 합니다
+@id	find.wildcardReversedRange	[{from}-{to}]은(는) 오름차순이 아닙니다
+	This wildcard pattern can't be searched for	이 와일드카드 패턴은 검색할 수 없습니다
+	A ( needs a closing )	(에는 닫는 )가 필요합니다
+	A ) has no ( before it	) 앞에 (가 없습니다
+	A [ needs a closing ]	[에는 닫는 ]가 필요합니다
+	Nothing before the repeat (*, +, ? or a count)	반복 기호(*, +, ? 또는 횟수) 앞에 아무것도 없습니다
+	A repeat count is a number, a number and a comma, or two numbers with the first not above the second	반복 횟수는 숫자 하나, 숫자와 쉼표, 또는 앞이 뒤보다 크지 않은 숫자 두 개여야 합니다
+	A range of a [ ] class must go up, as in [a-z]	[ ] 안의 범위는 [a-z]처럼 오름차순이어야 합니다
+	A \\ must be followed by a character it can escape	\\ 뒤에는 이스케이프할 수 있는 문자가 와야 합니다
+	A group name must be a word, used once	그룹 이름은 단어여야 하며 한 번만 쓸 수 있습니다
+	Back-references and look-around are not supported	역참조와 전후방 탐색은 지원하지 않습니다
+	This flag is not supported	지원하지 않는 플래그입니다
+	The expression is too big	식이 너무 큽니다
+	This is not a valid regular expression	올바른 정규식이 아닙니다
+	Font family	글꼴 모음
+	Metrics	글꼴 기준
+	Optical	시각적
+	Vertical scale	세로 비율
+	Baseline shift	기준선 이동
+	Faux Bold	가상 굵게
+	Faux Italic	가상 기울임꼴
+	Variable font axes	가변 글꼴 축
+	Contextual Alternates	상황별 대체
+	Stylistic Alternates	스타일 대체
+	Titling Alternates	제목용 대체
+	Anti-aliasing	앤티앨리어싱
+	Variable Font	가변 글꼴
+@id	columns.numberRange	개수는 {min}에서 {max} 사이의 정수여야 합니다
+@id	columns.spacingRange	간격은 {min}에서 {max} 사이여야 합니다
+	One	하나
+	Two	둘
+	Three	셋
+	Width and spacing	너비와 간격
+@id	columns.columnN	{n}단:
+	Equal column width	같은 단 너비
+	Line between	사이에 선
+	This section	이 구역
+	Whole document	문서 전체
+	This point forward	이 지점부터
+@id	gradient.midpoint	중간점 {i}
+	Delete stop	중지점 삭제
+@id	colorPicker.colorModel	색 모델: {model}
+	Field shows	표시 항목
+	new	새 색
+	current	현재 색
+	New color	새 색
+	Restore current color	현재 색으로 되돌리기
+	Sample color from the screen	화면에서 색 추출
+	Vertical guide	세로 안내선
+	Horizontal guide	가로 안내선
+@id	guides.leftOfCentre	가운데에서 왼쪽으로 {distance}
+@id	guides.rightOfCentre	가운데에서 오른쪽으로 {distance}
+@id	guides.aboveCentre	가운데에서 위로 {distance}
+@id	guides.belowCentre	가운데에서 아래로 {distance}
+	Centre	가운데
+@id	marquee.bounds	{width} × {height}, 위치 {x}, {y}
+	More options	옵션 더 보기
+	Crop frame	자르기 틀
+	Whole frame	전체 틀
+	Crop corner, top left	자르기 모서리, 왼쪽 위
+	Crop corner, top right	자르기 모서리, 오른쪽 위
+	Crop corner, bottom right	자르기 모서리, 오른쪽 아래
+	Crop corner, bottom left	자르기 모서리, 왼쪽 아래
+	Crop edge, top	자르기 가장자리, 위쪽
+	Crop edge, right	자르기 가장자리, 오른쪽
+	Crop edge, bottom	자르기 가장자리, 아래쪽
+	Crop edge, left	자르기 가장자리, 왼쪽
+	Horizontal ruler	가로 눈금자
+	Vertical ruler	세로 눈금자
+	Ruler origin	눈금자 원점
+	Ruler units	눈금자 단위
+	Reset Zero Point	원점 다시 설정
+	Horizontal scroll bar	가로 스크롤 막대
+	Vertical scroll bar	세로 스크롤 막대
+	Scroll left	왼쪽으로 스크롤
+	Scroll right	오른쪽으로 스크롤
+	Scroll up	위로 스크롤
+	Scroll down	아래로 스크롤
+	Zoom direction	확대/축소 방향
+	Reset View	보기 초기화
+	Fit Screen	화면에 맞춤
+	Fill Screen	화면 채우기
+	Visible area horizontal position	보이는 영역 가로 위치
+	Visible area vertical position	보이는 영역 세로 위치
+	Document preview	문서 미리 보기
+@id	splitViews.view	보기 {n}
+	Resize views	보기 크기 조정
+	More actions	추가 작업
+	Float	띄우기
+@id	sections.reorderableMoved	{title}을(를) {count}개 중 {position}번째로 옮겼습니다
+@id	prompt.confirmDeleteOne	{name}을(를) 삭제하시겠습니까?
+@id	prompt.confirmDeleteMany	{things}을(를) 삭제하시겠습니까? {names}
+	Damaged file	손상된 파일
+@id	prompt.damagedMessage	“{name}”에 손상된 데이터가 있습니다. 그래도 여시겠습니까?
+	Open Anyway	그래도 열기
+	File changed	파일이 변경됨
+@id	prompt.changedOnDiskMessage	“{name}”을(를) 여기서 열거나 저장한 뒤에 다른 앱이 변경했습니다.
+	Replace it with this document, or cancel and use Save As to keep both.	이 문서로 바꾸거나, 취소한 뒤 다른 이름으로 저장을 사용해 둘 다 보관하세요.
+	Replace file	파일 바꾸기
+@id	prompt.replaceFileMessage	“{name}”이(가) 이미 있습니다. 바꾸시겠습니까?
+@id	prompt.replaceFileDetail	저장 대화상자에 입력한 이름은 “{answered}”입니다.
+	Confirm	확인
+@id	unsaved.closing	닫기 전에 “{name}”의 변경 사항을 저장하시겠습니까?
+@id	unsaved.quitting	종료하기 전에 “{name}”의 변경 사항을 저장하시겠습니까?
+@id	unsaved.reverting	“{name}”을(를) 마지막으로 저장한 버전으로 되돌리시겠습니까? 변경 사항은 사라집니다.
+	Recover Unsaved Work	저장하지 않은 작업 복구
+@id	recovery.message	“{name}”에 이전 실행에서 저장하지 않은 변경 사항이 있습니다({age} 자동 저장).
+	Password-protected	암호로 보호됨
+	Continue in Background	백그라운드에서 계속
+	Updating preview	미리 보기 업데이트 중
+@id	fullWindowStatus.failed	미리 보기 실패: {error}
+	Move tab group	탭 그룹 이동
+	Move panel column	패널 열 이동
+	Collapse column to icons	열을 아이콘으로 접기
+	Expand column	열 펼치기
+	Show in two columns	두 열로 표시
+	Show in one column	한 열로 표시
+	Move panel window	패널 창 이동
+	Close panel window	패널 창 닫기
+	Panel Menu	패널 메뉴
+@id	dockGroup.closePanel	{name} 닫기
+	Choose a workspace	작업 영역 선택
+	Pane options	창 옵션
+	Restore Defaults	기본값 복원
+@plural	{n} error|{n} errors	오류 {n}개
+@plural	{n} warning|{n} warnings	경고 {n}개
+	No errors	오류 없음
+@plural	{n} message|{n} messages	메시지 {n}개
+	No events.	이벤트 없음
+@plural	Undo {n} Action|Undo {n} Actions	작업 {n}개 실행 취소
+	Undo History	실행 취소 기록
+	No findings	검사 결과 없음
+	Clipped to the layer below	아래 레이어에 맞춰 잘림
+@id	toggleCell.visibility	{row} 표시 여부
+	Seafoam	연한 청록
+	Indigo	남색
+	Fuchsia	자홍
+@id	listRow.expand	{row} 펼치기
+@id	listRow.collapse	{row} 접기
+	Expand (Alt-click: all groups)	펼치기(Alt+클릭: 모든 그룹)
+	Collapse (Alt-click: all groups)	접기(Alt+클릭: 모든 그룹)
+@id	listRow.more	더 보기({row})
+	Menu	메뉴
+	Menu bar	메뉴 모음
+	Search menus	메뉴 검색
+	Move Panel To	패널 이동 위치
+	Auto-Collapse Iconic Panels	아이콘 패널 자동 접기
+	Collapse to Icons	아이콘으로 접기
+	Expand Panels	패널 펼치기
+	Pick a date	날짜 선택
+	Year	년
+	Month	월
+	Day	일
+	Today	오늘
+	Pick by	선택 단위
+	No icons match your search.	검색과 일치하는 아이콘이 없습니다.
+@id	kbd.hold	{chord} 길게 누르기
+@plural	+{n} more|+{n} more	{n}개 더
+@id	chipField.remove	“{name}” 제거
+@id	chipField.partial	{name}, 선택 항목 일부
+	More chips	항목 더 보기
+	Make all settings the same	모든 설정을 같게
+	Several descriptions	여러 설명
+	Slider	슬라이더
+@id	textField.rangeInteger	{low}에서 {high} 사이의 정수를 입력하세요. 가장 가까운 값을 넣었습니다.
+@id	textField.rangeValue	{low}에서 {high} 사이의 값을 입력하세요. 가장 가까운 값을 넣었습니다.
+@id	textField.rangeNumber	{low}에서 {high} 사이의 숫자를 입력하세요. 가장 가까운 값을 넣었습니다.
+	Not a hex color	16진수 색이 아닙니다
+	picked	채택됨
+	rejected	제외됨
+@id	tileGrid.tileLabel	{label} 레이블
+	Unreadable	읽을 수 없음
+	Preview failed	미리 보기 실패
+@id	tileGrid.tileSelect	{name} 선택
+@id	tileGrid.tileRating	{name} 평점
+	Smaller Thumbnails	축소판 작게
+	Larger Thumbnails	축소판 크게
+	The file was not found.	파일을 찾을 수 없습니다.
+	Choose a Folder	폴더 선택
+	Choose	선택
+	Folder path	폴더 경로
+	Files and folders	파일 및 폴더
+	File name	파일 이름
+	Reading the folder…	폴더를 읽는 중…
+	No items to show.	표시할 항목이 없습니다.
+@id	fileChooser.cantRead	이 폴더를 읽을 수 없습니다: {error}
+@id	fileChooser.notFound	{name}을(를) 찾을 수 없습니다.
+@id	fileChooser.truncated	처음 {count}개 항목만 표시합니다.
+@id	fileService.replaceQuestion	“{name}”이(가) 이미 있습니다. 바꾸시겠습니까?
+@id	fileService.unavailable	파일 대화상자를 열 수 없습니다: {cause}. xdg-desktop-portal과 백엔드(xdg-desktop-portal-gtk, -kde 또는 -gnome), libdbus를 설치하거나 zenity를 설치하세요. 그동안은 파일을 창으로 끌어다 놓거나 복사한 이미지를 붙여넣으세요.
+	Search settings	설정 검색
+	Clear search	검색 지우기
+@id	preferences.matchOne	일치 항목 {n}개
+@id	preferences.matchOther	일치 항목 {n}개
+	No matching settings	일치하는 설정 없음
+	These settings aren't available yet.	아직 사용할 수 없는 설정입니다.
+	Prev	이전
+	Reset Section	섹션 초기화
+	These settings can't be applied yet.	아직 적용할 수 없는 설정입니다.
+	Applies at next launch.	다음 실행 시 적용됩니다.
+@id	settingsDocument.invalid	이 설정을 적용할 수 없습니다: {error}
+@plural	{n} result|{n} results	결과 {n}개
+	No properties	속성 없음
+	No history	기록 없음
+	Search commands, tools and panels…	명령, 도구 및 패널 검색…
+	Commands	명령
+@id	commandPalette.count	결과 {n}개 중 {shown}개. 더 입력하면 범위를 좁힐 수 있습니다.
+	Skip Tour	둘러보기 건너뛰기
+@id	tour.count	{n}/{total}
+@plural	{n} contributor|{n} contributors	기여자 {n}명
+@plural	{n} PR|{n} PRs	PR {n}개
+	Licenses	라이선스
+	License	라이선스
+	Part of	소속
+	+LOC	+코드 줄
+	−LOC	−코드 줄
+	ΔLOC	Δ코드 줄
+	+Bin	+바이너리
+@id	aboutDialog.summary	@{login}: {prs}, {commits}, +{added} / −{deleted}줄(Δ {delta}), 바이너리 파일 +{binAdded} / −{binDeleted}, {first} – {last}
+	Reset Panel	패널 초기화
+	Rendering preview	미리 보기 그리는 중
+@id	preview.sheetOf	용지 {p}/{n}
+@id	preview.previewPageOf	미리 보기: {p}/{n}페이지
+@id	preview.previewSheetOf	미리 보기: 용지 {p}/{n}
+	No pages	페이지 없음
+	No sheets	용지 없음
+	Use:	사용:
+	Add Open Files	열린 파일 추가
+	Sort By Name	이름순 정렬
+	Add the files to load	불러올 파일을 추가하세요
+	Choose a folder to load	불러올 폴더를 선택하세요
+@plural	{n} note|{n} notes	메모 {n}개
+	Success	성공
+	Note	메모
+	Run	실행
+@plural	{n} file is protected. Enter a password to open it.|{n} files are protected. Enter a password to open them.	파일 {n}개가 보호되어 있습니다. 열려면 암호를 입력하세요.
+	Password required	암호 필요
+@id	passwordDialog.openMessage	“{name}”은(는) 보호되어 있습니다. 열려면 암호를 입력하세요.
+	Permissions password	권한 암호
+@id	passwordDialog.permissionsMessage	“{name}”에 보안 제한이 있습니다. 제한을 풀려면 권한 암호를 입력하세요.
+	Set Password	암호 설정
+	Type Password	암호 입력
+	Re-type Password	암호 재입력
+	Show password	암호 표시
+	Hide password	암호 숨기기
+	Password strength	암호 강도
+@id	passwordDialog.strength	강도: {strength}
+	Weak	약함
+	That password is not correct.	암호가 올바르지 않습니다.
+	Leave both fields empty to remove the password.	암호를 제거하려면 두 칸을 모두 비워 두세요.
+	Unit	단위
+@id	param.opacity	{name} 불투명도
+@plural	{n} preset|{n} presets	사전 설정 {n}개
+	Grid View	격자 보기
+	Preset actions	사전 설정 작업
+	Preset menu	사전 설정 메뉴
+	Move to	이동 위치
+	No presets	사전 설정 없음
+	No presets match	일치하는 사전 설정 없음
+	the file was not found	파일을 찾을 수 없음
+	access was denied	액세스가 거부됨
+	this is not available here	여기서는 사용할 수 없음
+	the file system reported an error	파일 시스템에서 오류가 발생함
+@id	namedPresetRow.builtIn	{name}(기본 제공)
+	A preset with this name already exists.	같은 이름의 사전 설정이 이미 있습니다.
+	This name can't be used.	이 이름은 사용할 수 없습니다.
+	Manage presets	사전 설정 관리
+	Save as New Preset…	새 사전 설정으로 저장…
+	At least	최소
+@id	paragraphDialog.outOfRange	{field}은(는) {min}에서 {max} 사이여야 합니다
+	Indents and Spacing	들여쓰기 및 간격
+	Line and Page Breaks	줄 및 페이지 나누기
+	Asian Typography	한글 입력 체계
+	Left-to-right	왼쪽에서 오른쪽으로
+	Right-to-left	오른쪽에서 왼쪽으로
+	Mirror indents	좌우 대칭 들여쓰기
+	Don't add space between paragraphs of the same style	같은 스타일의 단락 사이에 간격을 넣지 않음
+	Formatting exceptions	서식 예외
+	Widow/Orphan control	단락의 첫 줄이나 마지막 줄 분리 방지
+	Keep with next	다음 단락과 함께
+	Keep lines together	현재 단락을 나누지 않음
+	Page break before	단락 앞에서 페이지 나누기
+	Suppress line numbers	줄 번호 숨기기
+	Don't hyphenate	하이픈 넣지 않음
+	Line breaking	줄 바꿈
+	Apply Asian line-breaking rules (kinsoku)	한글·한자 줄 바꿈 규칙 적용(금칙 처리)
+	Allow Latin text to wrap in the middle of a word	영어 단어 중간에서 줄 바꿈 허용
+	Allow hanging punctuation	문장 부호가 여백으로 나가는 것 허용
+	Compress punctuation at the start of a line	줄 첫 문장 부호를 반각으로
+	Add space between Asian and Latin text	한글과 영어 사이 간격 추가
+	Add space between Asian text and numbers	한글과 숫자 사이 간격 추가
+	Style name	스타일 이름
+@id	styleOptions.include	{attribute} 포함
+	Bulleted list	글머리 기호 목록
+	Numbered list	번호 매기기 목록
+	Paragraph spacing	단락 간격
+	Character spacing	문자 간격
+	Left align text	텍스트 왼쪽 맞춤
+	Center text	텍스트 가운데 맞춤
+	Right align text	텍스트 오른쪽 맞춤
+	Justify all	모든 줄 양쪽 맞춤
+	Automatic paragraph direction	자동 단락 방향
+	Left-to-right paragraph direction	왼쪽에서 오른쪽 단락 방향
+	Right-to-left paragraph direction	오른쪽에서 왼쪽 단락 방향
+	Indent left margin	왼쪽 들여쓰기
+	Indent right margin	오른쪽 들여쓰기
+	Indent first line	첫 줄 들여쓰기
+	Add space before paragraph	단락 앞 간격
+	Add space after paragraph	단락 뒤 간격
+	Hyphenate	하이픈 넣기
+	Align text to the top	텍스트를 위쪽에 맞춤
+	Center text vertically	텍스트를 세로 가운데에 맞춤
+	Align text to the bottom	텍스트를 아래쪽에 맞춤
+	The file is missing	파일이 없습니다
+	The picture could not be read	그림을 읽을 수 없습니다
+	The picture could not be made	그림을 만들 수 없습니다
+	Rendering…	그리는 중…
+	Still rendering…	아직 그리는 중…
+	The thumbnail could not be made	축소판을 만들 수 없습니다
+	Click to sort, drag to move the column. Drag its edge to resize it.	클릭하면 정렬하고, 끌면 열을 옮깁니다. 가장자리를 끌면 너비가 바뀝니다.
+	Don't show again	다시 표시 안 함
+	Reset to default	기본값으로 재설정
+@id	common.resetToValue	기본값으로 되돌리기: {value}
+	Degrees	도
+	Times	배
+	Centimetres	센티미터
+	Millimetres	밀리미터
+	Pixels/Inch	픽셀/인치
+	Pixels/Centimetre	픽셀/센티미터
+	Minutes	분
+	Lines/Inch	선/인치
+	Lines/Centimetre	선/센티미터
+	Feet	피트
+	Feet & Inches	피트 및 인치
+	Yards	야드
+	Metres	미터
+	Ha	하
+	Hyphens	하이픈
+	Per Inch	인치당
+	Milliseconds	밀리초
+	AI apps such as Claude can open, edit and save documents in this window while ArtCraft Launcher › Settings › AI agents › Let AI agents use Craft apps is on. Only programs on this computer can connect.	ArtCraft Launcher › 설정 › AI 에이전트 › AI 에이전트가 Craft 앱을 사용하도록 허용이 켜져 있으면 Claude 같은 AI 앱이 이 창에서 문서를 열고 편집하고 저장할 수 있습니다. 이 컴퓨터의 프로그램만 연결할 수 있습니다.
+	Managed by the launch options (--control).	실행 옵션(--control)으로 관리됩니다.
+@id	agents.listening	에이전트가 127.0.0.1:{port}(으)로 연결할 수 있습니다.
+	Off: turn on AI agents in ArtCraft Launcher › Settings › AI agents.	꺼짐: ArtCraft Launcher › 설정 › AI 에이전트에서 켜세요.
+	Control Port	제어 포트
+	0 picks a free port; AI apps find it by themselves	0이면 비어 있는 포트를 고르며, AI 앱이 알아서 찾습니다
+	Folder agents can open from	에이전트가 열 수 있는 폴더
+	Folder agents can save to	에이전트가 저장할 수 있는 폴더
+@id	agents.whenClosed	{app}이(가) 닫혀 있을 때
+@id	agents.launch	{app} 열기
+	Work without a window	창 없이 작업
+@id	agents.ask	{app}을(를) 열지 묻기
+	Allow Agent Control	에이전트 제어 허용
+	Agents can't connect: Allow Agent Control is off in the preferences file.	에이전트가 연결할 수 없습니다. 환경 설정 파일에서 ‘에이전트 제어 허용’이 꺼져 있습니다.
+@id	agents.noSettingsFolder	에이전트가 연결할 수 없습니다. {app}의 설정 폴더가 없습니다(홈 폴더 없음).
+@id	agents.tokenFile	에이전트가 연결할 수 없습니다. 토큰 파일을 쓰지 못했습니다: {error}
+@id	agents.listen	127.0.0.1:{port}에서 연결을 받을 수 없습니다: {error}
+@id	agents.portOutOfRange	에이전트가 연결할 수 없습니다. 제어 포트 {port}이(가) 0~65535 범위를 벗어났습니다.
+@id	agents.publish	에이전트 연결 정보를 알리지 못했습니다: {error}
+
+# Names the drawing code shows through t(): colour variants, bevels, galleries, the slide show
+	Quick Style {n}	빠른 스타일 {n}
+	Brightness {n}%	밝기 {n}%
+	Contrast {n}%	대비 {n}%
+	Align text to the top of the cell	텍스트를 셀 위쪽에 맞춥니다
+	Align text to the center of the cell	텍스트를 셀 가운데에 맞춥니다
+	Align text to the bottom of the cell	텍스트를 셀 아래쪽에 맞춥니다
+	Diagram layouts	다이어그램 레이아웃
+	Slide layouts	슬라이드 레이아웃
+	Presentation themes	프레젠테이션 테마
+	Accessibility issues	접근성 문제
+	Chart data	차트 데이터
+	Text box	텍스트 상자
+	Slide show	슬라이드 쇼
+	Slide show controls	슬라이드 쇼 조작 단추
+	Slide show pasteboard	슬라이드 쇼 바탕
+	Next slide	다음 슬라이드
+	Last slide	마지막 슬라이드
+	Masters	마스터
+	End show	쇼 끝내기
+	Presenter View — Slide	발표자 보기 — Slide
+	Slide {n} of {N}	슬라이드 {n}/{N}
+	Custom Show 1	재구성한 쇼 1
+	Presenter	발표자
+	White screen	흰 화면
+	Black screen	검은 화면
+	Slide {n}	슬라이드 {n}
+	1 Column	1단
+	2 Columns	2단
+	3 Columns	3단
+	Color theme colours	테마 색 표
+	Color standard colours	표준 색 표
+bevel	None	없음
+bevel	Circle	원형
+	Relaxed Inset	완만하게 들어간 면
+bevel	Cross	십자
+	Cool Slant	비스듬한 면
+bevel	Angle	각진 면
+	Soft Round	부드럽게 둥근 면
+	Convex	볼록
+	Slope	경사
+bevel	Divot	오목
+	Riblet	잔물결
+	Hard Edge	날카로운 가장자리
+	Art Deco	아르데코
+
+# Messages the engine and the app put together, matched by t_dynamic when they are shown, and the last fixed names
+	Agents can't open or save files: {e}	에이전트가 파일을 열거나 저장할 수 없습니다: {e}
+	The dropped file path is not valid Unicode	끌어다 놓은 파일의 경로를 읽을 수 없습니다
+	The dropped file has no readable content	끌어다 놓은 파일에 읽을 수 있는 내용이 없습니다
+	The save was cancelled	저장을 취소했습니다
+	A save of this presentation is still waiting	이 프레젠테이션을 아직 저장하고 있습니다
+	the shape it was chosen for was deleted	파일을 넣을 도형이 삭제되었습니다
+	{app} can't save {original} in its file type; choose a name to save a copy as .{ext}	{app}에서는 {original}을(를) 원래 파일 형식으로 저장할 수 없습니다. .{ext} 복사본으로 저장할 이름을 정하세요
+	There are no slides to export	내보낼 슬라이드가 없습니다
+	Couldn't save {name}: {e}	{name}을(를) 저장할 수 없습니다: {e}
+	the picker did not return a save result	파일 창에서 저장할 위치를 돌려받지 못했습니다
+	{app} can't save the file type of {path}; it saves as .{ext}	{app}에서는 {path}의 파일 형식으로 저장할 수 없습니다. 저장할 수 있는 형식: .{ext}
+	the pasted image has incomplete pixel data	붙여 넣은 이미지의 데이터가 온전하지 않습니다
+	invalid clipboard HTML: {e}	클립보드의 HTML을 읽을 수 없습니다: {e}
+	Chart data must be rows of text cells	차트 데이터는 텍스트 셀로 된 행이어야 합니다
+	Unsupported hyperlink target	지원하지 않는 하이퍼링크 대상입니다
+	Unsupported hyperlink action	지원하지 않는 하이퍼링크 동작입니다
+	Only multiple or exact line spacing is supported	줄 간격은 배수나 고정 값만 쓸 수 있습니다
+	Invalid picture data	그림 데이터가 올바르지 않습니다
+	Choose pictures to add to the album	앨범에 추가할 그림을 고르세요
+	Picture options	그림 옵션
+	The Replace Fonts dialog is no longer open.	글꼴 바꾸기 창이 이미 닫혔습니다.
+	Missing source presentation	슬라이드를 가져올 프레젠테이션이 없습니다
+	Lock aspect ratio must be true or false	가로 세로 비율 고정은 true나 false여야 합니다
+	Size and scale must be finite numbers	크기와 배율은 숫자여야 합니다
+	Scaling requires a positive opening dimension	크기가 0보다 커야 배율을 바꿀 수 있습니다
+	The resulting size must be finite	바꾼 크기가 너무 큽니다
+	{app} offers updates only from its own release check (Help › Check for Updates…)	{app}은(는) 자체 업데이트 확인(도움말 › 업데이트 확인…)으로만 업데이트합니다
+	The opening attempt limit was reached	파일을 너무 많이 열려고 했습니다
+	{title} is already open	{title}은(는) 이미 열려 있습니다
+	1 slide per page	페이지당 슬라이드 1개
+	Opening presentation	프레젠테이션 여는 중
+	Document navigation	문서 탐색
+	Slide preview	슬라이드 미리 보기
+	Adjustment points	조정점
+	Slides Per Page	페이지당 슬라이드 수
+	Chart types	차트 종류
+	Zoom destinations	확대/축소 대상
+	Decorative Text styles	장식 텍스트 스타일
+	Zoom kind	확대/축소 종류
+	Available formats	사용할 수 있는 형식
+	Shape {n}	도형 {n}
+	Window status bar	창 상태 표시줄
+	Remove Section && Slides	구역 및 슬라이드 제거
+	This slide has no title placeholder.	이 슬라이드에는 제목 개체 틀이 없습니다.
+	Go to slide	슬라이드로 이동
+	Layout ideas	레이아웃 아이디어
+	Picture Corrections	그림 보정
+	the presentation is closed	프레젠테이션이 닫혀 있습니다
+	{name} has no slides to reuse	{name}에는 다시 쓸 슬라이드가 없습니다
+	{name} is not a picture	{name}은(는) 그림이 아닙니다
+	{name} has no video	{name}에는 비디오가 없습니다
+	{name} has no audio	{name}에는 오디오가 없습니다
+	{name} is not a supported video ({type})	{name}은(는) 지원하지 않는 비디오입니다 ({type})
+	{name} is not a supported audio file ({type})	{name}은(는) 지원하지 않는 오디오 파일입니다 ({type})
+	{name} is not a sound file ({type})	{name}은(는) 소리 파일이 아닙니다 ({type})
+	{name} was inserted, but it can't be played ({e})	{name}을(를) 넣었지만 재생할 수 없습니다 ({e})
+	{name} was inserted, but its video can't be played ({e}); only the audio plays	{name}을(를) 넣었지만 비디오는 재생할 수 없습니다 ({e}). 소리만 나옵니다
+	{1} isn't supported	{1}은(는) 지원하지 않습니다
+	{1} isn't supported yet	{1}은(는) 아직 지원하지 않습니다
+	the file has no {1}	파일에 {1}이(가) 없습니다
+	this kind of media file	이런 종류의 미디어 파일
+	this audio format	이 오디오 형식
+	video track	비디오 트랙
+	audio track we can decode	재생할 수 있는 오디오 트랙
+	the audio could not be read	오디오를 읽을 수 없습니다
+	no audio could be decoded	재생할 수 있는 오디오가 없습니다
+	no picture could be decoded	재생할 수 있는 화면이 없습니다
+	couldn't start the decoder: {e}	재생을 시작할 수 없습니다: {e}
+	couldn't start the decoder	재생을 시작할 수 없습니다
+	the audio device stopped asking for samples	오디오 장치가 응답하지 않습니다
+	{name} is in a group; ungroup it first to merge it	{name}은(는) 그룹에 들어 있습니다. 병합하려면 먼저 그룹을 해제하세요
+	groups can be nested at most {n} deep	그룹은 최대 {n}단계까지만 겹쳐 묶을 수 있습니다
+	{size} pixels is too large; compress the picture first	{size}픽셀은 너무 큽니다. 먼저 그림을 압축하세요
+	Text is longer than {n} characters	텍스트가 {n}자를 넘습니다
+	{name} is larger than 32 MB	{name}이(가) 32MB보다 큽니다
+	“{text}” isn't a valid slide range: use numbers and ranges such as 1-3, 5	“{text}”은(는) 올바른 슬라이드 범위가 아닙니다. 1-3, 5처럼 번호나 범위로 입력하세요
+	the presentation has {count} slides; “{part}” is outside them	프레젠테이션의 슬라이드는 {count}장입니다. “{part}”은(는) 이 범위를 벗어납니다
+	the table is larger than {n} cells; edit refused	표가 셀 {n}개를 넘어 편집할 수 없습니다
+	the table is at its {n}-cell limit	표가 셀 {n}개 한도에 다다랐습니다
+	a table has more than {n} cells; export refused rather than drop rows	셀이 {n}개를 넘는 표가 있어 내보내지 않았습니다. 그대로 내보내면 행이 빠집니다
+	a GIF can have at most {n} slides	GIF에는 슬라이드를 {n}장까지만 넣을 수 있습니다
+	a GIF can have at most {n} slides; choose a range	GIF에는 슬라이드를 {n}장까지만 넣을 수 있습니다. 범위를 고르세요
+	{n} slides at {size} is too large for a GIF; choose a smaller size or fewer slides	슬라이드 {n}장을 {size}(으)로 만들면 GIF가 너무 큽니다. 크기를 줄이거나 슬라이드를 덜 고르세요
+	{name} is too large	{name}이(가) 너무 큽니다
+	embedded media is larger than {app} can open	들어 있는 미디어가 너무 커서 {app}에서 열 수 없습니다
+	embedded media and chart parts are larger than {app} can open	들어 있는 미디어와 차트가 너무 커서 {app}에서 열 수 없습니다
+	presentation has more than {n} slides	프레젠테이션의 슬라이드가 {n}장을 넘습니다
+	not a PowerPoint 97-2003 presentation	PowerPoint 97-2003 프레젠테이션이 아닙니다
+	the presentation is password-protected	프레젠테이션에 암호가 걸려 있습니다
+	the presentation was made by PowerPoint 95 or earlier	PowerPoint 95 또는 그 이전 버전에서 만든 프레젠테이션입니다
+	the presentation is damaged: {1}	프레젠테이션이 손상되었습니다: {1}
+@id	status.languageUnchecked	{language} (검사 안 함)
+@id	deckcraft.slideDeleted	슬라이드 {slide} 삭제됨
+@id	deckcraft.slideChanged	슬라이드 {slide} 변경됨
+@id	formatShape.namedColor	{label} 색
+
+# More fixed names
+	Slide Titles	슬라이드 제목

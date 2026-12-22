@@ -59,7 +59,7 @@ pub(crate) fn show_controls(app: &mut SlideApp, ui: &mut Ui, space: &CanvasSpace
     let position = status.as_ref().map_or(clip.trim_start_ms as f64 / 1000.0, |s| s.position);
     let duration = status.as_ref().map(|s| s.duration).filter(|d| *d > 0.0).unwrap_or(clip.duration_ms as f64 / 1000.0);
     let playing = status.as_ref().is_some_and(|s| matches!(s.state, PlayState::Playing | PlayState::Loading));
-    let error = status.as_ref().and_then(|s| s.error.as_ref()).map(|err| format!("No sound: {err}"));
+    let error = status.as_ref().and_then(|s| s.error.as_ref()).map(|err| crate::i18n::t_dynamic(&format!("No sound: {err}")).into_owned());
     let (toggle, nudge, seek): (bool, Option<f64>, Option<f64>) = ui
         .scope_builder(UiBuilder::new().id_salt(("media_controls", id.0)).max_rect(room), |ui| {
             ui.set_clip_rect(ui.clip_rect().intersect(space.view.rect));

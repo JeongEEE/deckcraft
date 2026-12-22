@@ -28,7 +28,7 @@ pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> Host
                 Param::new("from", tl!("Replace"), ParamKind::choice(options, Some(String::new()))),
                 Param::custom("to", tl!("With"), |ui, fields, custom| {
                     let mut family = fields.text("to").unwrap_or_default().to_owned();
-                    let output = FontPicker::new("With", Bind::bound(&mut family), crate::ribbon::fonts::catalog()).show(ui);
+                    let output = FontPicker::new(tl!("With"), Bind::bound(&mut family), crate::ribbon::fonts::catalog()).show(ui);
                     custom.gesture(&output.edit.events);
                     custom.unparsed(output.edit.unparsed);
                     if fields.text("to") != Some(family.as_str()) {
@@ -61,7 +61,7 @@ pub(crate) fn finish(app: &mut SlideApp, result: &ParamResult, host: &mut Dialog
     } else {
         format!("Replaced “{from}” with “{to}”.")
     };
-    dialog.set_notes(vec![note.into()]);
+    dialog.set_notes(vec![crate::i18n::t_dynamic(&note).into_owned().into()]);
     // The Replace list is the fonts used now, the replacement among them, and starts on the first as on open.
     let used = app.run("font.used", json!({}))?;
     let first = used.as_array().and_then(|rows| rows.first()).and_then(Value::as_str).unwrap_or_default().to_owned();

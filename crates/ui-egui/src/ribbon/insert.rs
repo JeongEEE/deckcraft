@@ -123,7 +123,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 None => Entry::separator(),
             })
             .collect();
-        if let Some(kind) = Menu::new("Chart types").opened_by(&chart.response, Trigger::Click).pick(ui, &entries).picked {
+        if let Some(kind) = Menu::new(tl!("Chart types")).opened_by(&chart.response, Trigger::Click).pick(ui, &entries).picked {
             let _ = app.run("insert.chart", json!({"type": kind}));
         }
     });
@@ -134,9 +134,12 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .enabled(commands::resolve(ui.ctx(), "insert.zoom").enabled)
             .popup(PopupKind::Dialog)
             .show(ui);
-        Popover::new("Zoom destinations", Bind::kept()).overlay(|overlay| overlay.opened_by(&zoom.response, Trigger::Click)).show(ui, |ui, cx| {
-            zoom_menu(app, ui, cx);
-        });
+        Popover::new(tl!("Zoom destinations"), Bind::kept()).overlay(|overlay| overlay.opened_by(&zoom.response, Trigger::Click)).show(
+            ui,
+            |ui, cx| {
+                zoom_menu(app, ui, cx);
+            },
+        );
         Button::command(CommandRef::with_params("app.dialog", json!({"id": "hyperlink"})))
             .label(tl!("Link"))
             .icon(Icon::Link.id())
@@ -184,7 +187,7 @@ pub(crate) fn insert(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .arrangement(Arrangement::Stacked)
             .enabled(commands::resolve(ui.ctx(), "insert.wordArt").enabled)
             .show(ui);
-        Menu::new("Decorative Text styles").opened_by(&decorative.response, Trigger::Click).show(ui, |ui, _| {
+        Menu::new(tl!("Decorative Text styles")).opened_by(&decorative.response, Trigger::Click).show(ui, |ui, _| {
             for style in 0..6 {
                 MenuItem::command(CommandRef::with_params("insert.wordArt", json!({"style": style})))
                     .label(crate::i18n::fmt(tl!("Decorative Text style {n}"), &[("n", (style + 1).to_string().as_str())]))
@@ -214,14 +217,17 @@ fn icons_popup(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>) {
     let glyphs = GLYPHS.get_or_init(|| deckcraft_engine::icons::icons().iter().map(|icon| IconGlyph { name: icon.name }).collect());
     let mut groups: Vec<IconPickerGroup<&'static str>> = Vec::new();
     for (icon, glyph) in deckcraft_engine::icons::icons().iter().zip(glyphs) {
-        let at = match groups.iter().position(|group| group.name == icon.category) {
+        let (category, label) = (tl!(icon.category), tl!(icon.label));
+        let at = match groups.iter().position(|group| group.name == category) {
             Some(at) => at,
             None => {
-                groups.push(IconPickerGroup::new(icon.category, Vec::new()));
+                groups.push(IconPickerGroup::new(category, Vec::new()));
                 groups.len() - 1
             }
         };
-        groups[at].items.push(IconPickerItem::new(icon.name, icon.label).keywords(vec![icon.label.to_lowercase()]).icon(IconSpec::glyph(glyph)));
+        groups[at]
+            .items
+            .push(IconPickerItem::new(icon.name, label).keywords(vec![label.to_lowercase(), icon.label.to_lowercase()]).icon(IconSpec::glyph(glyph)));
     }
     // The library scrolls its own rows under the search field, showing as many rows as production's 420-point list.
     if let Some(name) = IconPicker::new(tl!("Icons"), Bind::given(None), &groups)

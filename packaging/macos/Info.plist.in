@@ -6,6 +6,14 @@
 <dict>
   <key>CFBundleDevelopmentRegion</key>
   <string>en</string>
+  <!-- Languages the bundle offers macOS: AppKit draws its own windows (the open and save panels, the
+       overwrite confirmation) in one of these. Keep in sync with LANGUAGES in crates/ui-egui/src/i18n.rs. -->
+  <key>CFBundleLocalizations</key>
+  <array>
+    <string>en</string>
+    <string>ko</string>
+    <string>de</string>
+  </array>
   <key>CFBundleDisplayName</key>
   <string>Slide</string>
   <key>CFBundleName</key>

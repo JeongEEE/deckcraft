@@ -122,13 +122,13 @@ impl SlideApp {
         let secs = ((monotonic_ms() - o.started_ms) / 1000.0).max(0.0);
         let mut open = true;
         // The window behind dims, as production's, so it reads as blocked while the file opens.
-        let shown = BlockingOverlay::new("Opening presentation")
+        let shown = BlockingOverlay::new(tl!("Opening presentation"))
             .scrim(true)
             .opened(Bind::bound(&mut open))
-            .message(format!("Opening {name}…"))
+            .message(crate::i18n::fmt(tl!("Opening {name}…"), &[("name", &name)]))
             .cancel(tl!("Cancel"))
             .show(ui, |ui, _| {
-                Text::new(format!("Reading the file: {secs:.0} s")).shade(Shade::Muted).show(ui);
+                Text::new(crate::i18n::fmt(tl!("Reading the file: {secs} s"), &[("secs", &format!("{secs:.0}"))])).shade(Shade::Muted).show(ui);
             });
         // BlockingOverlay::cancel emits Requested for its button and Escape for the key.
         if shown.output.closed.is_some() {

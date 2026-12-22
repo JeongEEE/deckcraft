@@ -7,6 +7,7 @@ use craft::ui::contract::{Props as _, Show as _, ShowContainer as _, Trigger};
 use craft::ui::controls::disclosure::DisclosureGlyph;
 use craft::ui::display::Divider;
 use craft::ui::menu::{Menu, MenuItem};
+use craft::ui::runtime::access::PopupKind;
 use craft::ui::runtime::commands::CommandRef;
 
 /// Opens the chart's editing and arrangement groups.
@@ -16,6 +17,7 @@ pub(crate) fn chart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .icon(Icon::ChangeChartType.id())
             .arrangement(Arrangement::Stacked)
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .show(ui);
         Menu::new(tl!("Change Chart Type")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             let id = app.session.active().and_then(|d| d.selection.shapes.first().copied());

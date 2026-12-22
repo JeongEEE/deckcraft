@@ -31,7 +31,7 @@ fn hex(rgb: deckcraft_color::Rgba) -> String {
 /// Opens the presentation's twelve theme colours as a held form.
 pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> HostedParamDialog {
     let mut fields = DialogFields::new();
-    fields.set("schemeName", params.get("name").and_then(Value::as_str).unwrap_or("Custom"));
+    fields.set("schemeName", params.get("name").and_then(Value::as_str).unwrap_or(tl!("Custom")));
     for slot in SchemeSlot::THEME {
         let raw = params.get("colors").and_then(|colors| colors.get(slot.xml_name())).and_then(Value::as_str).unwrap_or("000000");
         fields.set(slot.xml_name(), hex(deckcraft_color::Rgba::from_hex(raw).unwrap_or(deckcraft_color::Rgba::BLACK)));
@@ -67,7 +67,7 @@ pub(crate) fn open(_app: &SlideApp, ctx: &egui::Context, params: &Value) -> Host
         ParamDialog::new(
             "themeColors",
             tl!("Create New Theme Colors"),
-            vec![colors, Param::new("schemeName", tl!("Name"), ParamKind::text("Custom"))],
+            vec![colors, Param::new("schemeName", tl!("Name"), ParamKind::text(tl!("Custom")))],
         )
         .values(Bind::bound(fields))
         .layout(ParamLayout::Document)

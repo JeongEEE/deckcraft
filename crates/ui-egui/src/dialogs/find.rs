@@ -59,7 +59,7 @@ pub(crate) fn pump(app: &mut SlideApp, _ctx: &Context, host: &mut DialogHost) {
         _ => return,
     };
     if let Some(dialog) = host.get_mut::<FindReplaceDialog>() {
-        dialog.set_message(message);
+        dialog.set_message(crate::i18n::t_dynamic(&message).into_owned());
     }
 }
 

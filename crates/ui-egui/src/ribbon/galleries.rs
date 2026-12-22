@@ -108,9 +108,9 @@ pub(crate) fn smartart_gallery(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<
             groups.push(TileGroup::new(title, start, layouts.len() - start, crate::i18n::t(title)));
         }
     }
-    let source = craft::behavior::keyed(&layouts, |(kind, _)| *kind).with_text(|(_, label)| (*label).into());
+    let source = craft::behavior::keyed(&layouts, |(kind, _)| *kind).with_text(|(_, label)| tl!(*label).into());
     let selected = layouts.iter().find(|(kind, _)| *kind == current).map(|(kind, _)| craft::behavior::Selection::single(*kind)).unwrap_or_default();
-    let out = TileGrid::new("Diagram layouts")
+    let out = TileGrid::new(tl!("Diagram layouts"))
         .id_salt(cmd)
         .card_columns(4)
         .aspect(DIAGRAM_TILE_ASPECT)
@@ -122,7 +122,7 @@ pub(crate) fn smartart_gallery(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<
         .slow_click_rename(false)
         .max_rows(20)
         .show_items(ui, &source, &mut |kind, item| {
-            let label = layouts.iter().find(|(name, _)| name == kind).map_or(*kind, |(_, label)| *label);
+            let label = layouts.iter().find(|(name, _)| name == kind).map_or(*kind, |(_, label)| tl!(*label));
             // Layout pictures are opaque drawings on the tile: no transparency grid behind them.
             let preview = Picture::rendered(label, pictures.key(kind, true), &thumbs, &pictures)
                 .aspect(ThumbAspect::new(96, 60))
@@ -182,9 +182,9 @@ pub fn shapes_gallery(ui: &mut Ui, cx: &mut BodyCx<'_>) -> Option<&'static str> 
                 tiles.push((*name, *label, IconSpec::glyph(glyph)));
             }
         }
-        groups.push(TileGroup::new(cat.label(), start, tiles.len() - start, cat.label()));
+        groups.push(TileGroup::new(cat.label(), start, tiles.len() - start, tl!(cat.label())));
     }
-    let source = craft::behavior::keyed(&tiles, |(name, _, _)| *name).with_text(|(_, label, _)| (*label).into());
+    let source = craft::behavior::keyed(&tiles, |(name, _, _)| *name).with_text(|(_, label, _)| tl!(*label).into());
     let out = TileGrid::new(tl!("Shapes"))
         .card_columns(12)
         .content_cells()
@@ -195,7 +195,7 @@ pub fn shapes_gallery(ui: &mut Ui, cx: &mut BodyCx<'_>) -> Option<&'static str> 
         .slow_click_rename(false)
         .max_rows(16)
         .show_items(ui, &source, &mut |name, _| match tiles.iter().find(|(key, _, _)| key == name) {
-            Some((_, label, icon)) => Tile::new(*label).icon(icon.clone()),
+            Some((_, label, icon)) => Tile::new(tl!(*label)).icon(icon.clone()),
             None => Tile::new(*name),
         });
     let picked = activated(&out.response.events);
@@ -384,7 +384,7 @@ pub fn effects_menu(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>) {
             let _ = app.run("shape.effects", json!({"glow": null}));
         }
         for r in [5.0, 8.0, 11.0, 18.0] {
-            if MenuItem::new(format!("{r} pt glow")).keep_open(true).show(ui).ran {
+            if MenuItem::new(crate::i18n::fmt(tl!("{radius} pt glow"), &[("radius", &r.to_string())])).keep_open(true).show(ui).ran {
                 let _ = app.run("shape.effects", json!({"glow": r}));
             }
         }
@@ -397,22 +397,22 @@ pub fn effects_menu(app: &mut SlideApp, ui: &mut Ui, _cx: &mut BodyCx<'_>) {
         }
     });
     Menu::submenu_row(ui, tl!("Bevel"), |ui, _| {
-        for b in [
-            "none",
-            "circle",
-            "relaxedInset",
-            "cross",
-            "coolSlant",
-            "angle",
-            "softRound",
-            "convex",
-            "slope",
-            "divot",
-            "riblet",
-            "hardEdge",
-            "artDeco",
+        for (l, b) in [
+            ("None", "none"),
+            ("Circle", "circle"),
+            ("Relaxed Inset", "relaxedInset"),
+            ("Cross", "cross"),
+            ("Cool Slant", "coolSlant"),
+            ("Angle", "angle"),
+            ("Soft Round", "softRound"),
+            ("Convex", "convex"),
+            ("Slope", "slope"),
+            ("Divot", "divot"),
+            ("Riblet", "riblet"),
+            ("Hard Edge", "hardEdge"),
+            ("Art Deco", "artDeco"),
         ] {
-            if MenuItem::new(b).keep_open(true).show(ui).ran {
+            if MenuItem::new(crate::i18n::tc("bevel", l)).keep_open(true).show(ui).ran {
                 let _ = app.run("shape.effects", json!({"bevel": b}));
             }
         }
@@ -448,23 +448,26 @@ pub(super) fn quick_styles(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_>)
         .show_items(ui, &source, &mut |index, _| {
             let row = index / slots.len();
             let c = theme::to_color32(sc.get(slots[index % slots.len()]));
-            Tile::new(format!("Quick Style {}", index + 1)).thumb(ThumbAspect::new(40, 26), move |cx, rect| {
-                let (fill, stroke, text) = match row {
-                    0 => (Color32::WHITE, c, Color32::BLACK),
-                    2 => (c.gamma_multiply(0.35).to_opaque().lerp_to_gamma(Color32::WHITE, 0.6), Color32::TRANSPARENT, c),
-                    5 => (c.lerp_to_gamma(Color32::BLACK, 0.25), Color32::WHITE, Color32::WHITE),
-                    _ => (c, c.lerp_to_gamma(Color32::BLACK, 0.3), Color32::WHITE),
-                };
-                cx.with_draw(|draw| {
-                    let shape = PaintShape::Rect(rect, egui::CornerRadius::ZERO);
-                    draw.data_fill(&shape, DataColor::new(fill));
-                    draw.stroke(&shape, StrokeWidth::Thin, DataColor::new(stroke));
-                    draw.text_on_centre_line(
-                        rect,
-                        &TextRun::new("Abc").role(TypeRole::Caption).align(HAlign::Center).data_color(DataColor::new(text)),
-                    );
-                });
-            })
+            Tile::new(crate::i18n::fmt(tl!("Quick Style {n}"), &[("n", &(index + 1).to_string())])).thumb(
+                ThumbAspect::new(40, 26),
+                move |cx, rect| {
+                    let (fill, stroke, text) = match row {
+                        0 => (Color32::WHITE, c, Color32::BLACK),
+                        2 => (c.gamma_multiply(0.35).to_opaque().lerp_to_gamma(Color32::WHITE, 0.6), Color32::TRANSPARENT, c),
+                        5 => (c.lerp_to_gamma(Color32::BLACK, 0.25), Color32::WHITE, Color32::WHITE),
+                        _ => (c, c.lerp_to_gamma(Color32::BLACK, 0.3), Color32::WHITE),
+                    };
+                    cx.with_draw(|draw| {
+                        let shape = PaintShape::Rect(rect, egui::CornerRadius::ZERO);
+                        draw.data_fill(&shape, DataColor::new(fill));
+                        draw.stroke(&shape, StrokeWidth::Thin, DataColor::new(stroke));
+                        draw.text_on_centre_line(
+                            rect,
+                            &TextRun::new("Abc").role(TypeRole::Caption).align(HAlign::Center).data_color(DataColor::new(text)),
+                        );
+                    });
+                },
+            )
         });
     if let Some(index) = activated(&out.response.events) {
         let _ = app.run("shape.quickStyle", json!({"index": index}));
@@ -514,7 +517,7 @@ pub(crate) fn layout_gallery(app: &mut SlideApp, ui: &mut Ui, cx: &mut BodyCx<'_
     // #2398: a template with many layouts scrolls the gallery itself, within the room the menu has
     // left once the items below it are placed, so those items stay on screen and the wheel over the
     // gallery reaches every layout. Where the menu has room for hardly a row, it is the only scroll owner.
-    let grid = TileGrid::new("Slide layouts").id_salt(cmd);
+    let grid = TileGrid::new(tl!("Slide layouts")).id_salt(cmd);
     let grid = match layout_gallery_rows(cx.rect.height() - below) {
         Some(rows) => grid.max_rows(rows),
         None => grid.natural_height(true),

@@ -7,6 +7,7 @@ use craft::ui::contract::{Entry, Gap, Props as _, Show as _, ShowContainer as _,
 use craft::ui::controls::disclosure::DisclosureGlyph;
 use craft::ui::layout_components::{Row, Stack};
 use craft::ui::menu::{Menu, MenuItem};
+use craft::ui::runtime::access::PopupKind;
 use craft::ui::runtime::commands::{self, CommandRef};
 
 /// Whether the engine allows `command`, for a button that only opens a menu and so fires nothing itself.
@@ -39,6 +40,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 let opener = Button::new(tl!("Add Shape"))
                     .icon(Icon::Plus.id())
                     .trailing_icon(DisclosureGlyph::menu_button())
+                    .popup(PopupKind::Menu)
                     .enabled(menu_enabled(ui, "smartArt.addNode"))
                     .show(ui);
                 Button::command(CommandRef::with_params("app.smartArtPictureDialog", json!({"id": gid, "index": at})))
@@ -59,7 +61,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                     ("Add Assistant", "assistant"),
                 ] {
                     if MenuItem::command(CommandRef::with_params("smartArt.addNode", json!({"id": gid, "index": add_index, "position": position})))
-                        .label(label)
+                        .label(tl!(label))
                         .show(ui)
                         .ran
                     {
@@ -77,6 +79,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let opener = Button::new(tl!("Layouts"))
             .icon(Icon::Layout.id())
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .enabled(menu_enabled(ui, "smartArt.layout"))
             .show(ui);
         Menu::new(tl!("Layouts")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
@@ -93,6 +96,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let opener = Button::new(tl!("Convert"))
             .icon(Icon::Layout.id())
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .enabled(menu_enabled(ui, "smartArt.toText"))
             .show(ui);
         Menu::new(tl!("Convert")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
@@ -107,6 +111,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let opener = Button::new(tl!("Change Colors"))
             .icon(Icon::ChangeChartType.id())
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .enabled(menu_enabled(ui, "smartArt.colors"))
             .show(ui);
         let mut entries = Vec::new();
@@ -114,7 +119,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             if matches!(key, "range23" | "accent1" | "accent1Grad") {
                 entries.push(Entry::separator());
             }
-            entries.push(Entry::new(key, label).checked(colors == key || (colors.is_empty() && key == "colorful")));
+            entries.push(Entry::new(key, tl!(label)).checked(colors == key || (colors.is_empty() && key == "colorful")));
         }
         if let Some(colors) = Menu::new(tl!("Change Colors")).values().opened_by(&opener.response, Trigger::Click).pick(ui, &entries).picked {
             let _ = app.run("smartArt.colors", json!({"id": gid, "colors": colors}));
@@ -122,6 +127,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
         let opener = Button::new(tl!("Diagram Styles"))
             .icon(Icon::SmartArt.id())
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .enabled(menu_enabled(ui, "smartArt.style"))
             .show(ui);
         let mut entries = Vec::new();
@@ -130,7 +136,7 @@ pub(crate) fn smartart_design(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
                 entries.push(Entry::separator());
                 entries.push(Entry::heading(tl!("3-D")));
             }
-            entries.push(Entry::new(key, label).checked(style == key || (style.is_empty() && key == "flat")));
+            entries.push(Entry::new(key, tl!(label)).checked(style == key || (style.is_empty() && key == "flat")));
         }
         if let Some(style) = Menu::new(tl!("Diagram Styles")).values().opened_by(&opener.response, Trigger::Click).pick(ui, &entries).picked {
             let _ = app.run("smartArt.style", json!({"id": gid, "style": style}));

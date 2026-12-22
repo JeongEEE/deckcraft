@@ -28,9 +28,9 @@ craft::ui::words! {
 fn album_item_label(v: &Value) -> String {
     if let Some(text) = v.get("text").and_then(Value::as_str) {
         let text = text.trim();
-        if text.is_empty() { "Text Box".to_string() } else { format!("Text: {text}") }
+        if text.is_empty() { tl!("Text Box").to_string() } else { crate::i18n::fmt(tl!("Text: {text}"), &[("text", text)]) }
     } else {
-        v.get("name").and_then(Value::as_str).filter(|s| !s.is_empty()).unwrap_or("Picture").to_string()
+        v.get("name").and_then(Value::as_str).filter(|s| !s.is_empty()).unwrap_or(tl!("Picture")).to_string()
     }
 }
 
@@ -101,7 +101,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
     let mut fields = DialogFields::new();
     fields.set("items", FieldValue::Json(params.get("items").cloned().unwrap_or_else(|| json!([]))));
     fields.set("sel", 0_i64);
-    fields.set("boxText", "Text Box");
+    fields.set("boxText", tl!("Text Box"));
     let theme = params.get("theme").and_then(Value::as_str).filter(|name| !name.is_empty()).map(str::to_string).unwrap_or_else(|| current_theme(app));
     fields.set("themeWas", theme.clone());
     fields.set("theme", theme);
@@ -120,7 +120,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
             Stack::new()
                 .show(ui, |ui, _| {
                     let Ok(mut list) = items(fields) else {
-                        Text::new("The picture list is invalid").show(ui);
+                        Text::new(tl!("The picture list is invalid")).show(ui);
                         return;
                     };
                     let mut sel = selected(fields, &list);
@@ -145,17 +145,17 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                             }
                         }
                     }
-                    let mut text = fields.text("boxText").unwrap_or("Text Box").to_string();
+                    let mut text = fields.text("boxText").unwrap_or(tl!("Text Box")).to_string();
                     Row::new().show(ui, |ui, _| {
                         let can_pick = Host::of(ui).files().can_pick();
-                        let add = Button::new(tl!("Add Pictures…")).enabled(can_pick).tooltip("Pass pictures to insert.photoAlbum").show(ui);
+                        let add = Button::new(tl!("Add Pictures…")).enabled(can_pick).tooltip(tl!("Pass pictures to insert.photoAlbum")).show(ui);
                         if clicked(&add) {
                             context.request_action("addPictures");
                         }
                         let draft = album_check_item_count(list.len().saturating_add(1)).and_then(|()| album_check_text(&text).map(str::to_string));
                         let mut add = Button::new(tl!("New Text Box")).enabled(draft.is_ok());
                         if let Err(reason) = &draft {
-                            add = add.tooltip(reason.clone());
+                            add = add.tooltip(crate::i18n::t_dynamic(reason).into_owned());
                         }
                         if clicked(&add.show(ui))
                             && let Ok(text) = draft
@@ -176,7 +176,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
                         // #1488 showed this caption translated; a caption the words left in English is looked up here.
                         let caption = Env::of(ui).words::<AlbumWords>().text_box_caption.clone();
                         Text::new(crate::i18n::t(caption.as_str()).to_owned()).show(ui);
-                        let edit = TextField::new("Text box", Bind::bound(&mut text)).show(ui);
+                        let edit = TextField::new(tl!("Text box"), Bind::bound(&mut text)).show(ui);
                         if edit.value().is_some() {
                             fields.set("boxText", text.clone());
                         }
@@ -192,7 +192,7 @@ pub(crate) fn open(app: &SlideApp, ctx: &egui::Context, params: &Value) -> Hoste
         })
         .companions(["sel", "boxText"])
         .full_width();
-        let options = Param::custom("pictureOptions", "Picture options", |ui, fields, _| {
+        let options = Param::custom("pictureOptions", tl!("Picture options"), |ui, fields, _| {
             Stack::new()
                 .show(ui, |ui, _| {
                     let Ok(mut list) = items(fields) else { return };
@@ -289,6 +289,11 @@ fn nudge_picture(obj: &mut serde_json::Map<String, Value>, key: &str, delta: f64
     obj.insert(key.into(), json!(next));
 }
 
+/// An engine or picker message, shown in the interface language.
+fn note(message: &str) -> Label {
+    crate::i18n::t_dynamic(message).into_owned().into()
+}
+
 fn picture_bytes(list: &[Value]) -> Result<usize, String> {
     list.iter().try_fold(0, |total, item| {
         let bytes = item
@@ -322,7 +327,7 @@ pub(crate) fn each_pass(app: &mut SlideApp, _ctx: &egui::Context, dialog: &mut H
             if files.can_pick() {
                 app.dialogs.album_pick = Some(files.pick(PickRequest::open_many("picture")));
             } else {
-                dialog.set_notes(vec![Label::from("Pass pictures to insert.photoAlbum")]);
+                dialog.set_notes(vec![Label::from(tl!("Pass pictures to insert.photoAlbum"))]);
             }
         }
     }
@@ -331,7 +336,7 @@ pub(crate) fn each_pass(app: &mut SlideApp, _ctx: &egui::Context, dialog: &mut H
     let mut total = match items(dialog.fields()).and_then(|list| picture_bytes(&list)) {
         Ok(total) => total,
         Err(message) => {
-            dialog.set_notes(vec![Label::from(message)]);
+            dialog.set_notes(vec![note(&message)]);
             return;
         }
     };
@@ -344,20 +349,20 @@ pub(crate) fn each_pass(app: &mut SlideApp, _ctx: &egui::Context, dialog: &mut H
                     .map_err(|error| error.to_string())
                     .and_then(|bytes| append_picture(dialog, &path.to_string_lossy(), &bytes, &mut total));
                 if let Err(message) = result {
-                    notes.push(Label::from(message));
+                    notes.push(note(&message));
                 }
             }
         }
         Picked::Contents(contents) => {
             for (name, bytes) in contents {
                 if let Err(message) = append_picture(dialog, &name, &bytes, &mut total) {
-                    notes.push(Label::from(message));
+                    notes.push(note(&message));
                 }
             }
         }
-        Picked::Unavailable(message) | Picked::Failed(message) => notes.push(Label::from(message)),
+        Picked::Unavailable(message) | Picked::Failed(message) => notes.push(note(&message)),
         Picked::Cancelled => {}
-        _ => notes.push(Label::from("Choose pictures to add to the album")),
+        _ => notes.push(note("Choose pictures to add to the album")),
     }
     dialog.set_notes(notes);
 }

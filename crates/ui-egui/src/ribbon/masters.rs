@@ -7,6 +7,7 @@ use craft::ui::controls::disclosure::DisclosureGlyph;
 use craft::ui::display::Divider;
 use craft::ui::layout_components::Stack;
 use craft::ui::menu::{Menu, MenuItem};
+use craft::ui::runtime::access::PopupKind;
 use craft::ui::runtime::commands::CommandRef;
 
 /// Preserve, and whether the open master or layout has a title or any footer placeholder.
@@ -52,6 +53,7 @@ pub(crate) fn slide_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .icon(Icon::Table.id())
             .arrangement(Arrangement::Stacked)
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .show(ui);
         Menu::new(tl!("Insert Placeholder")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             for (label, kind) in
@@ -68,6 +70,7 @@ pub(crate) fn slide_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .icon(Icon::Themes.id())
             .arrangement(Arrangement::Stacked)
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .show(ui);
         Menu::new(tl!("Themes")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             for theme in deckcraft_model::theme::builtin_themes() {
@@ -144,11 +147,12 @@ pub(crate) fn handout_master(app: &mut SlideApp, row: &mut RibbonRow<'_>) {
             .icon(Icon::Layout.id())
             .arrangement(Arrangement::Stacked)
             .trailing_icon(DisclosureGlyph::menu_button())
+            .popup(PopupKind::Menu)
             .show(ui);
-        Menu::new("Slides Per Page").opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
+        Menu::new(tl!("Slides Per Page")).opened_by(&opener.response, Trigger::Click).show(ui, |ui, cx| {
             for n in [1u8, 2, 3, 4, 6, 9] {
                 if MenuItem::command(CommandRef::with_params("view.handoutPerPage", json!({"n": n})))
-                    .label(format!("{n} Slide{}", if n == 1 { "" } else { "s" }))
+                    .label(crate::i18n::tn(n.into(), "{n} Slide", "{n} Slides"))
                     .show(ui)
                     .ran
                 {

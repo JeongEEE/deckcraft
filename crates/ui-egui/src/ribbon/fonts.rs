@@ -11,6 +11,6 @@ pub fn theme_font_rows(app: &crate::SlideApp) -> Vec<craft::font_manager::picker
     // The key is the family the engine accepts; the role belongs only to its display label.
     [(&master.theme.fonts.major.latin, "Headings"), (&master.theme.fonts.minor.latin, "Body")]
         .into_iter()
-        .map(|(family, role)| HostFontRow::face(family.clone(), format!("{family} ({role})"), None))
+        .map(|(family, role)| HostFontRow::face(family.clone(), format!("{family} ({})", tl!(role)), None))
         .collect()
 }
